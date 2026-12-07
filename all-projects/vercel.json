@@ -19,6 +19,18 @@
     {
       "source": "/support",
       "destination": "/index.html"
+    },
+    {
+      "source": "/apk",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/website",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/websites",
+      "destination": "/index.html"
     }
   ]
 }
