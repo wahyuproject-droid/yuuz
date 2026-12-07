@@ -484,3 +484,42 @@ body{padding-top:var(--header-space)}
 @keyframes gf-grip{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
 @media(max-width:650px){.profile-frame.dragon-eclipse-frame{margin-inline:6px}.profile-frame-rail{width:13px}.profile-frame-rail.left{left:-6px}.profile-frame-rail.right{right:-6px}}
 @media(prefers-reduced-motion:reduce){.gf-wing-left,.gf-wing-right,.gf-doll,.gf-doll-eyes,.gf-star,.gf-eclipse,.gf-clouds,.gf-hand-left,.gf-hand-right,.gf-side-fire{animation:none!important}}
+
+/* V23: close-fit frame and stronger animated edge effects */
+.profile-frame.dragon-eclipse-frame{margin:0 6px 14px;display:block;container-type:inline-size;padding-top:0;padding-bottom:0}
+.dev-page-title{margin-bottom:6px}
+.profile-frame-core{padding:2px;border-radius:19px;background:linear-gradient(100deg,#484848,#9b9b9b 10%,#191919 35%,#8a8a8a 65%,#333 92%);box-shadow:0 7px 25px #0005}
+.profile-frame-core>.dev-card{border-radius:17px;border:1px solid #454545}
+.profile-frame-crest,.profile-frame-base{position:relative;width:100%;margin:0;z-index:3;pointer-events:none}
+.profile-frame-crest{margin-bottom:-28px;margin-bottom:-7cqw}
+.profile-frame-base{margin-top:-32px;margin-top:-8cqw}
+.profile-frame-crest svg,.profile-frame-base svg{filter:drop-shadow(0 2px 2px #000b)}
+.profile-frame-rail{top:0;bottom:0;width:12px}
+.profile-frame-rail.left{left:-5px}.profile-frame-rail.right{right:-5px}
+.tight-fire{position:absolute;inset:0 auto 0 -8px;width:21px;display:flex;flex-direction:column;justify-content:space-evenly;z-index:4;pointer-events:none}
+.tight-fire.right{left:auto;right:-8px;transform:scaleX(-1)}
+.tight-fire span{display:block;width:100%;height:32%;transform-origin:70% 100%;animation:tight-fire-sway 1.9s var(--flame-delay) ease-in-out infinite}
+.tight-fire svg{display:block;width:100%;height:100%;overflow:visible}
+.tight-flame-main{animation:tight-fire-light 1.35s ease-in-out infinite}
+.tight-flame-line{animation:tight-fire-light 1s -.4s ease-in-out infinite}
+@keyframes tight-fire-sway{0%,100%{transform:scaleX(.81) skewY(-5deg)}42%{transform:scaleX(1.14) skewY(6deg)}70%{transform:scaleX(.94) skewY(-2deg)}}
+@keyframes tight-fire-light{0%,100%{opacity:.38}42%{opacity:1}70%{opacity:.68}}
+.df-dragon-body{animation:df-breathe 3.2s ease-in-out infinite}
+.df-dragon-head{animation:tight-dragon-nod 3.2s ease-in-out infinite}
+@keyframes tight-dragon-nod{0%,100%{transform:rotate(-2deg) translateY(1px)}35%{transform:rotate(4deg) translateY(-3px)}65%{transform:rotate(1deg)}}
+.df-flames{animation:df-flame 1.65s ease-in-out infinite}
+.gf-eclipse{animation:tight-eclipse 3.5s ease-in-out infinite}
+@keyframes tight-eclipse{0%,100%{opacity:.76;transform:scale(.95)}45%{opacity:1;transform:scale(1.09)}}
+.gf-hand-left,.gf-hand-right{animation:gf-grip 3.1s ease-in-out infinite}
+.gf-hand-right{animation-delay:-1.55s}
+.gf-doll-eyes{animation:gf-glint 2.8s ease-in-out infinite}
+.dev-banner[role=button]{cursor:pointer}
+.dev-banner[role=button]:focus-visible{outline:2px solid #ddd;outline-offset:-3px}
+.profile-fx.is-playing .fx-screen,.profile-fx.is-playing .fx-fog{animation-duration:7.65s}
+.profile-fx.is-playing .fx-soul,.profile-fx.is-playing .soul-hand,.profile-fx.is-playing .soul-face,.profile-fx.is-playing .fx-glass-trails{animation-duration:4s}
+.fx-soul{top:2%;right:-17%;width:117%;filter:drop-shadow(0 0 14px #000c) blur(.4px)}
+.raven-0{--delay:3.5s;--dur:2.6s}.raven-1{--delay:3.7s;--dur:2.25s}.raven-2{--delay:3.9s;--dur:2s}.raven-3{--delay:4.1s;--dur:2.5s}.raven-4{--delay:4.3s;--dur:2.3s}.raven-5{--delay:4.6s;--dur:2.1s}.raven-6{--delay:4.8s;--dur:1.9s}
+.profile-fx.is-playing .fx-feathers span{animation-delay:calc(var(--fd) + .8s);animation-duration:2.65s}
+.profile-fx.is-playing .fx-wing-left,.profile-fx.is-playing .fx-wing-right{animation-iteration-count:20}
+@media(max-width:650px){.profile-frame.dragon-eclipse-frame{margin-inline:5px}.dev-page-title{margin-bottom:5px}.tight-fire{width:17px;left:-6px}.tight-fire.right{left:auto;right:-6px}}
+@media(prefers-reduced-motion:reduce){.tight-fire span,.tight-flame-main,.tight-flame-line,.df-dragon-body,.df-dragon-head,.df-flames,.gf-eclipse,.gf-hand-left,.gf-hand-right,.gf-doll-eyes{animation:none!important}}
