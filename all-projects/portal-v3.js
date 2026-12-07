@@ -21,38 +21,52 @@ const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0,routeTicket=0,exitMotion=null;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
 function show(key,anchor,focus){if(!Object.hasOwn(views,key))key='home';const changed=active!==key;
-for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('is-entering')}
-active=key;const pane=views[key];if(changed&&!reduced.matches&&!document.startViewTransition){void pane.offsetWidth;pane.classList.add('is-entering')}
+if(changed){clearTimeout(entranceTimer);for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('is-entering')}active=key;const next=views[key];if(!reduced.matches){void next.offsetWidth;next.classList.add('is-entering');entranceTimer=setTimeout(()=>next.classList.remove('is-entering'),1100)}}const pane=views[key];
 nav.style.setProperty('--nav-index',String(routes.findIndex(r=>r[0]===key)));nav.querySelectorAll('[data-route]').forEach(a=>{const selected=a.dataset.route===key;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=key==='home'?'YuuZ — Project Archive':(routes.find(r=>r[0]===key)[2]+' — YuuZ');
 if(focus&&changed)pane.focus({preventScroll:true});
 if(anchor)requestAnimationFrame(()=>byId(anchor)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth'}));else if(changed)window.scrollTo({top:0,behavior:'instant'});
 }
 function fromURL(focus){const route=resolve();transitionTo(route.key,route.anchor,focus)}
-let transitioning=null;function transitionTo(key,anchor,focus){if(active&&active!==key&&!reduced.matches&&typeof document.startViewTransition==='function'){if(transitioning)transitioning.skipTransition();const tr=document.startViewTransition(()=>show(key,anchor,focus));transitioning=tr;tr.finished.catch(()=>{}).finally(()=>{if(transitioning===tr)transitioning=null})}else show(key,anchor,focus)}
+function transitionTo(key,anchor,focus){
+ const ticket=++routeTicket;
+ if(exitMotion){exitMotion.cancel();exitMotion=null}
+ if(!active||key===active||reduced.matches||!views[active].animate){show(key,anchor,focus);return}
+ const old=views[active];old.classList.remove('is-entering');clearTimeout(entranceTimer);
+ const from=routes.findIndex(r=>r[0]===active),to=routes.findIndex(r=>r[0]===key);
+ const direction=to>=from?1:-1;
+ document.documentElement.style.setProperty('--page-direction',String(direction));
+ const motion=old.animate([{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:'translate3d('+(-direction*13)+'px,-4px,0) scale(.992)'}],{duration:135,easing:'cubic-bezier(.45,0,.75,.45)',fill:'forwards'});
+ exitMotion=motion;
+ motion.finished.catch(()=>{}).then(()=>{if(ticket!==routeTicket)return;motion.cancel();exitMotion=null;show(key,anchor,focus)});
+}
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators'].includes(hash)?hash:null)});
 window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);
 const quick=document.createElement('div');quick.className='home-destinations';quick.innerHTML=[['downloads','/apk','Android apps','03 aplikasi · download & rilis'],['projects','/website','Website','05 situs & portal resmi']].map(([key,url,title,sub])=>'<a class="destination-card" href="'+url+'" data-route="'+key+'"><span class="destination-icon">'+icon(key)+'</span><span class="destination-text"><strong>'+title+'</strong><small>'+sub+'</small></span><span class="destination-arrow">'+icon('arrow')+'</span></a>').join('');main.querySelector('.hero').after(quick);
+// Pointer-follow lighting is decorative and disabled on touch/reduced motion.
+const canGlow=matchMedia('(hover:hover) and (pointer:fine)');
+function glow(e){if(reduced.matches||!canGlow.matches)return;const card=e.target.closest('.catalog-card,.destination-card,.dev-social');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--glow-x',(e.clientX-r.left)+'px');card.style.setProperty('--glow-y',(e.clientY-r.top)+'px')}
+main.addEventListener('pointermove',glow,{passive:true});
 const intro=document.querySelector('.intro');
 if(intro){
  let seen=false;
- try{seen=sessionStorage.getItem('yuuz-intro-v6')==='1';sessionStorage.setItem('yuuz-intro-v6','1')}catch{}
+ try{seen=sessionStorage.getItem('yuuz-intro-v7')==='1';sessionStorage.setItem('yuuz-intro-v7','1')}catch{}
  if(!seen&&!reduced.matches){
   const stage=intro.firstElementChild,b=stage.querySelector('b'),subtitle=stage.querySelector('small');
   const word='YUUZ.',alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   b.innerHTML=[...word].map((c,n)=>'<span class="throw-letter throw-'+n+'">'+c+'</span>').join('');
-  subtitle.textContent='YUUZ';intro.classList.add('portal-intro','throw-intro');
+  subtitle.textContent='PROJECT ARCHIVE';intro.classList.add('portal-intro','throw-intro');const ring=document.createElement('span');ring.className='intro-impact';ring.setAttribute('aria-hidden','true');stage.append(ring);
   const dust=document.createElement('div');dust.className='throw-dust';dust.setAttribute('aria-hidden','true');
   for(let n=0;n<20;n++){const s=document.createElement('i');s.textContent=alphabet[(n*7+3)%alphabet.length];s.style.setProperty('--x',((n*73)%100)+'%');s.style.setProperty('--y',((n*37+13)%100)+'%');s.style.setProperty('--delay',(n%7)*38+'ms');s.style.setProperty('--spin',((n*91)%360-180)+'deg');dust.append(s)}
   intro.prepend(dust);
   const letters=[...b.children],start=performance.now();let last=0,finished=false;
   function finish(){if(finished)return;finished=true;letters.forEach((s,n)=>s.textContent=word[n]);intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),410)}
-  function tick(now){if(finished)return;const elapsed=now-start;if(now-last>65){last=now;letters.forEach((s,n)=>{s.textContent=elapsed>=900+n*75?word[n]:alphabet[Math.floor(Math.random()*alphabet.length)]})}if(elapsed<1380)requestAnimationFrame(tick);else finish()}
-  requestAnimationFrame(tick);setTimeout(finish,1900);
+  function tick(now){if(finished)return;const elapsed=now-start;if(now-last>65){last=now;letters.forEach((s,n)=>{s.textContent=elapsed>=1120+n*75?word[n]:alphabet[Math.floor(Math.random()*alphabet.length)]})}if(elapsed<1780)requestAnimationFrame(tick);else finish()}
+  requestAnimationFrame(tick);setTimeout(finish,2300);
  }else intro.remove();
 }
 })();

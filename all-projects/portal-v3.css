@@ -162,3 +162,44 @@ body{background:radial-gradient(ellipse at 48% 0%,var(--portal-glow),transparent
 .throw-dust i{position:absolute;left:var(--x);top:var(--y);color:#fff;font:600 14px "Space Grotesk",sans-serif;font-style:normal;animation:dust-fly 1s var(--delay) ease-out both}
 @keyframes dust-fly{0%{opacity:0;transform:translateY(45px) rotate(var(--spin))}18%{opacity:.22}100%{opacity:0;transform:translateY(-95px) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.nav-motion-indicator,.nav a svg,.destination-card,.catalog-card{transition:none}.portal-view.is-entering .catalog-card{animation:none}.intro.throw-intro{display:none!important}}
+
+/* V7: simple catalogues, layered motion, touch-friendly feedback */
+.catalog-count{font-size:10px;letter-spacing:.1em;color:var(--muted);font-weight:700;white-space:nowrap;padding:8px 11px;border:1px solid var(--line);border-radius:99px;align-self:flex-start}
+#projects .sectionhead,#downloads .sectionhead{margin-bottom:24px;align-items:flex-end;gap:14px}
+#projects .grid,.apk-catalog{gap:16px}
+.catalog-card{border-radius:25px;gap:18px;box-shadow:0 10px 28px #0000000a,inset 0 1px 0 #ffffff0a;transition:transform .42s cubic-bezier(.2,.75,.22,1),border-color .35s,box-shadow .35s}
+.catalog-card:before{background:radial-gradient(220px circle at var(--glow-x,16%) var(--glow-y,10%),var(--portal-glow),transparent 100%);opacity:1}
+.catalog-card:after,.destination-card:after,.dev-social:after{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(150px circle at var(--glow-x,50%) var(--glow-y,50%),#f0526510,transparent);opacity:0;transition:opacity .3s;border-radius:inherit}
+.destination-card,.dev-social{position:relative;isolation:isolate}
+.catalog-card:hover:after,.destination-card:hover:after,.dev-social:hover:after{opacity:1}
+.catalog-card .projectlogo{transition:transform .5s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.catalog-actions .button{position:relative;transition:transform .22s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.catalog-actions .button svg{transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.catalog-actions .button:active{transform:scale(.96)}
+.catalog-actions .button.primary:hover svg{transform:translate(2px,-2px)}
+.nav{box-shadow:0 14px 38px #0004,inset 0 1px 0 #ffffff1b}
+.nav-motion-indicator{border-radius:20px;transition:transform .52s cubic-bezier(.2,1.22,.32,1);background:linear-gradient(145deg,#f0526530,#f052650a)}
+.nav a.active svg{animation:nav-tap .42s cubic-bezier(.2,.85,.2,1) both}
+@keyframes nav-tap{0%{transform:scale(.86)}48%{transform:translateY(-3px) scale(1.17)}100%{transform:translateY(-1px) scale(1.08)}}
+.portal-view.is-entering{animation:none}
+.portal-view.is-entering .sectionhead,.portal-view.is-entering .dev-page-title{animation:portal-title-in .48s cubic-bezier(.16,1,.3,1) both}
+@keyframes portal-title-in{from{opacity:0;transform:translate3d(calc(var(--page-direction,1)*18px),12px,0)}to{opacity:1;transform:none}}
+.portal-view.is-entering .catalog-card{animation:portal-card-in .58s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(65ms + var(--card-order)*65ms)}
+@keyframes portal-card-in{from{opacity:0;transform:translate3d(calc(var(--page-direction,1)*14px),23px,0) scale(.97)}to{opacity:1;transform:none}}
+.portal-view.is-entering .hero-copy,.portal-view.is-entering .dev-card{animation:portal-card-in .6s cubic-bezier(.16,1,.3,1) both}
+.portal-view.is-entering .destination-card{animation:portal-card-in .55s 100ms cubic-bezier(.16,1,.3,1) both}
+.portal-view.is-entering .destination-card:nth-child(2){animation-delay:170ms}
+.portal-view.is-entering .showcase{animation:portal-card-in .6s 175ms cubic-bezier(.16,1,.3,1) both}
+.portal-view.is-entering .dev-social{animation:portal-card-in .48s 140ms cubic-bezier(.16,1,.3,1) both}
+.portal-view.is-entering .dev-social:nth-child(2){animation-delay:210ms}
+.portal-view.is-entering .dev-social:nth-child(3){animation-delay:280ms}
+@media(hover:hover) and (pointer:fine){.catalog-card:hover .projectlogo{transform:translateY(-2px) scale(1.07);box-shadow:0 9px 20px #0003}.catalog-card:hover{transform:translateY(-5px)}}
+@media(max-width:560px){#projects .sectionhead,#downloads .sectionhead{align-items:flex-start;flex-wrap:wrap;margin-bottom:18px;gap:8px}.catalog-count{font-size:9px;padding:6px 9px}.catalog-card{gap:15px;padding:18px}.catalog-actions .button{min-height:46px}#projects .grid,.apk-catalog{gap:12px}}
+.intro.throw-intro b .throw-letter{animation-duration:1.48s;animation-timing-function:cubic-bezier(.22,.72,.2,1)}
+@keyframes throw-assemble{0%{opacity:0;transform:translate3d(var(--sx),var(--sy),0) rotate(var(--sr)) scale(.35);filter:blur(5px)}12%{opacity:1;filter:blur(1px)}28%{transform:translate3d(var(--bx),var(--by),0) rotate(var(--br)) scale(1.25);filter:blur(0)}49%{transform:translate3d(var(--cx),var(--cy),0) rotate(var(--cr)) scale(.83)}66%{transform:translate3d(calc(var(--cx)*-.5),calc(var(--cy)*-.5),0) rotate(calc(var(--cr)*-.4)) scale(1.12)}83%{transform:translate3d(0,0,0) rotate(0) scale(1.08)}93%{transform:scale(.97)}100%{opacity:1;transform:none;filter:none}}
+.intro.throw-intro small{animation-delay:1.35s;font-size:10px}
+.intro-impact{position:absolute;top:40%;left:50%;width:100px;height:100px;border:1px solid #f05265;border-radius:50%;pointer-events:none;opacity:0;animation:impact-ring .65s 1.25s cubic-bezier(.16,1,.3,1) both}
+@keyframes impact-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}15%{opacity:.45}100%{opacity:0;transform:translate(-50%,-50%) scale(4.4)}}
+.intro.throw-intro.is-leaving{animation:throw-exit .4s cubic-bezier(.4,0,.2,1) both!important}
+@keyframes throw-exit{to{opacity:0;visibility:hidden;transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.portal-view.is-entering *,.nav a.active svg,.intro-impact{animation:none!important}.catalog-card,.catalog-card .projectlogo,.catalog-actions .button,.catalog-actions .button svg,.nav-motion-indicator{transition:none!important}}
