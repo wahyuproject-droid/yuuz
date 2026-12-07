@@ -459,3 +459,28 @@ body{padding-top:var(--header-space)}
 .profile-fx.is-playing .fx-feathers span{animation:fx-feather-fall 2.4s var(--fd) ease-out both}
 @keyframes fx-feather-fall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(var(--fr))}16%{opacity:.82}66%{opacity:.7;transform:translate3d(-35px,170px,0) rotate(calc(var(--fr) + 130deg))}100%{opacity:0;transform:translate3d(28px,290px,0) rotate(calc(var(--fr) + 280deg))}}
 @media(hover:hover){.profile-fx.is-playing{transition:opacity .25s}.dev-card:hover .profile-fx.is-playing{opacity:.76}}
+
+/* V22: gothic hybrid frame, based on references 1/2/5/7/8. */
+.profile-frame.dragon-eclipse-frame{margin-inline:8px}
+.profile-frame-core{padding:3px;border-radius:22px;background:linear-gradient(112deg,#161616,#999 13%,#333 28%,#6e6e6e 52%,#151515 72%,#aaa 89%,#272727)}
+.profile-frame-crest{margin-bottom:-7px}
+.profile-frame-base{margin-top:-6px}
+.profile-frame-rail{width:18px;top:7px;bottom:7px}
+.profile-frame-rail.left{left:-9px}.profile-frame-rail.right{right:-9px}
+.gf-wing-left,.gf-wing-right{transform-origin:174px 76px;animation:gf-wing 4.8s ease-in-out infinite}
+.gf-wing-right{animation-delay:-2.4s}
+.gf-doll{transform-origin:210px 85px;animation:gf-doll 5.5s ease-in-out infinite}
+.gf-doll-eyes{animation:gf-glint 4s ease-in-out infinite}
+.gf-star{animation:gf-glint 3s ease-in-out infinite}
+.gf-eclipse{transform-origin:210px 40px;animation:df-eclipse 5s ease-in-out infinite}
+.gf-clouds{transform-origin:210px 62px;animation:gf-cloud 6s ease-in-out infinite}
+.gf-hand-left,.gf-hand-right{transform-origin:38px 16px;animation:gf-grip 5s ease-in-out infinite}
+.gf-hand-right{animation-delay:-2.5s}
+.gf-side-fire{animation:gf-glint 3.4s ease-in-out infinite}
+@keyframes gf-wing{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes gf-doll{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes gf-glint{0%,100%{opacity:.65}50%{opacity:1}}
+@keyframes gf-cloud{0%,100%{transform:scaleY(.96)}50%{transform:scaleY(1.05)}}
+@keyframes gf-grip{0%,100%{transform:rotate(-1deg)}50%{transform:rotate(2deg)}}
+@media(max-width:650px){.profile-frame.dragon-eclipse-frame{margin-inline:6px}.profile-frame-rail{width:13px}.profile-frame-rail.left{left:-6px}.profile-frame-rail.right{right:-6px}}
+@media(prefers-reduced-motion:reduce){.gf-wing-left,.gf-wing-right,.gf-doll,.gf-doll-eyes,.gf-star,.gf-eclipse,.gf-clouds,.gf-hand-left,.gf-hand-right,.gf-side-fire{animation:none!important}}
