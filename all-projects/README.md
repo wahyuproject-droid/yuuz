@@ -7,3 +7,5 @@ V7: all websites appear directly, without search or category filters. Page motio
 V8: removed duplicate project logo strip from Dev; desktop uses header navigation, two-column home and developer layouts, and wider catalogues. Mobile keeps the existing navigation and visual style. Original GIF and links remain unchanged.
 
 V11: custom six-blade rotating vortex between tabs, with a 340ms cover and 380ms reveal; route changes happen at full coverage. Fast repeat taps cancel previous animations, reduced-motion users navigate immediately. No external animation assets or dependencies.
+
+V12: fixed header and navbar remain visible while the document scrolls. ResizeObserver measures the header and reserves space above content; scroll padding tracks header height. Existing Vortex transition and mobile/desktop layouts are preserved.
