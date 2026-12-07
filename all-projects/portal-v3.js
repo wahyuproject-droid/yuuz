@@ -80,7 +80,20 @@ const replayBanner=devCard.querySelector('.dev-banner');replayBanner.setAttribut
 const banner=profile.querySelector('.dev-banner img');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const original=new Image();original.onload=()=>{banner.src=original.src};original.src='/dev-banner-original.gif?v=5'}
 
-const groups={home:[main.querySelector('.hero'),byId('showcase'),main.querySelector('.stats')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
+// Decorative GitHub-inspired one-year heatmap; never represent it as measured contributions.
+const githubActivity=document.createElement('section');
+githubActivity.className='github-activity';githubActivity.id='github-activity';
+githubActivity.innerHTML='<div class="gh-activity-head"><div><div class="gh-activity-kicker">DEVELOPER ACTIVITY</div><h2><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.12.68-3.78-1.32-3.78-1.32-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.62 1.22 3.26.94.1-.73.4-1.22.71-1.5-2.49-.28-5.1-1.25-5.1-5.54 0-1.22.44-2.22 1.16-3.01-.12-.28-.5-1.42.11-2.96 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.54.24 2.68.12 2.96.72.79 1.15 1.79 1.15 3.01 0 4.3-2.62 5.25-5.12 5.53.4.35.77 1.03.77 2.08v3.08c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg> GitHub Activity<span>.</span></h2></div><span class="gh-year"><i></i> 1 YEAR</span></div><a class="gh-account" href="https://github.com/wahyuproject-droid" target="_blank" rel="noopener noreferrer">github.com/wahyuproject-droid <span aria-hidden="true">↗</span></a><div class="gh-calendar" role="img" aria-label="Ilustrasi kalender GitHub selama 365 hari, seluruh hari berwarna hijau. Bukan statistik kontribusi aktual."><div class="gh-months" aria-hidden="true"></div><div class="gh-days" aria-hidden="true"><span>Mon</span><span>Wed</span><span>Fri</span></div><div class="gh-squares" aria-hidden="true"></div></div><div class="gh-activity-foot"><small>Ilustrasi aktivitas · bukan data kontribusi aktual</small><div class="gh-legend" aria-hidden="true"><span>Less</span><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span></div></div>';
+const ghMonths=githubActivity.querySelector('.gh-months'),ghSquares=githubActivity.querySelector('.gh-squares');
+const ghEnd=new Date();ghEnd.setHours(12,0,0,0);const ghStart=new Date(ghEnd);ghStart.setDate(ghStart.getDate()-364);
+const ghOffset=ghStart.getDay(),ghCols=Math.ceil((ghOffset+365)/7);
+githubActivity.style.setProperty('--gh-cols',String(ghCols));
+const ghMonthFmt=new Intl.DateTimeFormat('en',{month:'short'}),ghDateFmt=new Intl.DateTimeFormat('id-ID',{dateStyle:'long'});
+const ghFrag=document.createDocumentFragment();
+let ghLastMonth=-1,ghLastLabel=-4;
+for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()+i);const pos=i+ghOffset,col=Math.floor(pos/7)+1,row=pos%7+1;const square=document.createElement('span');square.className='gh-square';square.dataset.level=String(1+((i*17+Math.floor(i/7)*3+Math.floor(i/23))%4));square.style.gridColumn=String(col);square.style.gridRow=String(row);square.style.setProperty('--gh-delay',Math.min(col*13,700)+'ms');square.title=ghDateFmt.format(day)+' — ilustrasi';ghFrag.append(square);if(day.getMonth()!==ghLastMonth){ghLastMonth=day.getMonth();if(col-ghLastLabel>=4){const label=document.createElement('span');label.textContent=ghMonthFmt.format(day);label.style.gridColumn=String(col);ghMonths.append(label);ghLastLabel=col}}}
+ghSquares.append(ghFrag);
+const groups={home:[main.querySelector('.hero'),byId('showcase'),main.querySelector('.stats')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}

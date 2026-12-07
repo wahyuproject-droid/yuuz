@@ -546,3 +546,35 @@ body{padding-top:var(--header-space)}
 @keyframes v24-right{0%,100%{transform:rotate(-18deg) scaleY(.58)}30%{transform:rotate(22deg) scaleY(1.17)}50%{transform:rotate(12deg) scaleY(.94)}76%{transform:rotate(-12deg) scaleY(.72)}}
 .profile-fx.is-playing .fx-raven{animation-timing-function:cubic-bezier(.19,.52,.56,.99)}
 @media(prefers-reduced-motion:reduce){.frame-flow{display:none}.gf-clouds,.gf-hand-left,.gf-hand-right,.gf-eclipse{animation:none!important}}
+
+/* V25: GitHub-inspired decorative contribution heatmap. */
+.github-activity{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:var(--paper);padding:20px;margin:0 0 24px;box-shadow:0 8px 24px #0001}
+.gh-activity-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gh-activity-kicker{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.14em;margin-bottom:6px}
+.gh-activity-head h2{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",Manrope,sans-serif;font-size:clamp(21px,4vw,30px);letter-spacing:-.045em;line-height:1.15;margin:0}
+.gh-activity-head h2 svg{width:23px;height:23px;flex:none}
+.gh-activity-head h2 span{color:#3fb950;margin-left:-8px}
+.gh-year{color:#238636;font-size:10px;font-weight:800;letter-spacing:.08em;white-space:nowrap;display:flex;align-items:center;gap:6px}
+body.dark .gh-year{color:#56d364}
+.gh-year i{width:7px;height:7px;border-radius:50%;background:#3fb950;box-shadow:0 0 9px #3fb95088;animation:gh-pulse 2.5s ease-in-out infinite}
+@keyframes gh-pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.gh-account{display:inline-block;margin:10px 0 17px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.gh-account:hover{color:var(--ink);text-decoration:underline}
+.gh-calendar{display:grid;grid-template-columns:26px minmax(0,1fr);grid-template-rows:17px auto;gap:4px;--gh-gap:3px}
+.gh-months,.gh-squares{display:grid;grid-template-columns:repeat(var(--gh-cols,53),minmax(0,1fr));gap:var(--gh-gap);min-width:0}
+.gh-months{grid-column:2;grid-row:1;color:var(--muted);font-size:9px;align-items:end;white-space:nowrap}
+.gh-days{grid-column:1;grid-row:2;display:grid;grid-template-rows:repeat(7,1fr);gap:var(--gh-gap);color:var(--muted);font-size:9px;align-items:center}
+.gh-days span:nth-child(1){grid-row:2}.gh-days span:nth-child(2){grid-row:4}.gh-days span:nth-child(3){grid-row:6}
+.gh-squares{grid-column:2;grid-row:2;grid-template-rows:repeat(7,auto)}
+.gh-square,.gh-legend i{display:block;aspect-ratio:1;border-radius:2px;background:var(--gh-green);box-shadow:inset 0 0 0 1px #ffffff0b}
+.github-activity [data-level="1"]{--gh-green:#0e4429}.github-activity [data-level="2"]{--gh-green:#006d32}.github-activity [data-level="3"]{--gh-green:#26a641}.github-activity [data-level="4"]{--gh-green:#39d353}
+body:not(.dark) .github-activity [data-level="1"]{--gh-green:#9be9a8}body:not(.dark) .github-activity [data-level="2"]{--gh-green:#40c463}body:not(.dark) .github-activity [data-level="3"]{--gh-green:#30a14e}body:not(.dark) .github-activity [data-level="4"]{--gh-green:#216e39}
+.gh-square:hover{outline:1px solid var(--ink);outline-offset:1px}
+.gh-activity-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px;margin-top:13px;color:var(--muted)}
+.gh-activity-foot small{font-size:10px;line-height:1.4}
+.gh-legend{display:flex;gap:4px;align-items:center;font-size:9px}.gh-legend i{width:9px;height:9px}
+.portal-view.is-entering .gh-square{animation:gh-appear .55s var(--gh-delay) cubic-bezier(.16,1,.3,1) both}
+@keyframes gh-appear{from{opacity:.1;transform:scale(.55)}to{opacity:1;transform:none}}
+@media(min-width:900px){.portal-view[data-view="dev"]>.github-activity{grid-column:2;grid-row:1;margin:0}.portal-view[data-view="dev"]>.marquee-section{grid-row:2}.portal-view[data-view="dev"]>.location-section{grid-row:3}.portal-view[data-view="dev"]>.dev-profile{grid-row:1/span 3}.portal-view[data-view="dev"]>#creators{grid-row:4}}
+@media(max-width:650px){.github-activity{padding:15px;margin-bottom:20px}.gh-calendar{grid-template-columns:20px minmax(0,1fr);--gh-gap:1.5px}.gh-square{border-radius:1px}.gh-days,.gh-months{font-size:7px}.gh-activity-foot small{font-size:9px}.gh-activity-head h2 svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.gh-year i,.portal-view.is-entering .gh-square{animation:none!important}}
