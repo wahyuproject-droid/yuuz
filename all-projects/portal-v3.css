@@ -523,3 +523,26 @@ body{padding-top:var(--header-space)}
 .profile-fx.is-playing .fx-wing-left,.profile-fx.is-playing .fx-wing-right{animation-iteration-count:20}
 @media(max-width:650px){.profile-frame.dragon-eclipse-frame{margin-inline:5px}.dev-page-title{margin-bottom:5px}.tight-fire{width:17px;left:-6px}.tight-fire.right{left:auto;right:-6px}}
 @media(prefers-reduced-motion:reduce){.tight-fire span,.tight-flame-main,.tight-flame-line,.df-dragon-body,.df-dragon-head,.df-flames,.gf-eclipse,.gf-hand-left,.gf-hand-right,.gf-doll-eyes{animation:none!important}}
+
+/* V24: continuous deformation + layered flowing smoke, no rigid sticker motion. */
+.profile-frame.dragon-eclipse-frame{margin:0 5px 12px}
+.profile-frame-core{padding:2px;border-radius:17px;background:#363636;box-shadow:0 8px 24px #0005}
+.profile-frame-core>.dev-card{border-radius:15px}
+.profile-frame-crest{margin-bottom:-11cqw}
+.profile-frame-base{margin-top:-12cqw}
+.profile-frame-rail{width:10px;top:0;bottom:0;opacity:.85}
+.frame-flow{position:absolute;inset:-6px -16px;width:calc(100% + 32px);height:calc(100% + 12px);z-index:4;pointer-events:none;filter:drop-shadow(0 0 3px #e8e8e82e)}
+.df-dragon-body,.df-dragon-head,.df-flames,.gf-doll-eyes{animation:none}
+.df-embers{animation:df-drift 2.1s ease-in-out infinite}
+.gf-eclipse{animation:tight-eclipse 5.1s ease-in-out infinite}
+.gf-clouds{animation:v24-cloud 5.6s ease-in-out infinite}
+@keyframes v24-cloud{0%,100%{transform:translateX(-2px) scaleY(.98)}33%{transform:translateX(3px) scaleY(1.08)}66%{transform:translateX(0) scaleY(1.01)}}
+.gf-hand-left,.gf-hand-right{animation:v24-grip 5.8s ease-in-out infinite}
+.gf-hand-right{animation-delay:-2.9s}
+@keyframes v24-grip{0%,100%{transform:rotate(0deg)}22%{transform:rotate(2deg)}46%{transform:rotate(-2deg)}76%{transform:rotate(.5deg)}}
+.profile-fx.is-playing .fx-wing-left{animation-name:v24-left}
+.profile-fx.is-playing .fx-wing-right{animation-name:v24-right}
+@keyframes v24-left{0%,100%{transform:rotate(18deg) scaleY(.58)}30%{transform:rotate(-22deg) scaleY(1.17)}50%{transform:rotate(-12deg) scaleY(.94)}76%{transform:rotate(12deg) scaleY(.72)}}
+@keyframes v24-right{0%,100%{transform:rotate(-18deg) scaleY(.58)}30%{transform:rotate(22deg) scaleY(1.17)}50%{transform:rotate(12deg) scaleY(.94)}76%{transform:rotate(-12deg) scaleY(.72)}}
+.profile-fx.is-playing .fx-raven{animation-timing-function:cubic-bezier(.19,.52,.56,.99)}
+@media(prefers-reduced-motion:reduce){.frame-flow{display:none}.gf-clouds,.gf-hand-left,.gf-hand-right,.gf-eclipse{animation:none!important}}
