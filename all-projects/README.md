@@ -1,8 +1,3 @@
-# YuuZ All Projects V2
+# YuuZ All Projects — Crimson Motion
 
-Static HTML. Upload index.html to a static Vercel project or GitHub Pages. No build or npm installation required.
-
-- Project URLs are in the `projects` array, including the new YuuZTube portal.
-- Gallery previews are SVG concept illustrations, not actual application screenshots. Replace the preview function with verified screenshot URLs or local files when available.
-- Creator directory is separate from reviews and does not imply endorsement. Avatar loading uses the external Unavatar YouTube endpoint; handles and image availability have not all been individually verified. A letter placeholder is used on network error.
-- Feedback is self-submitted and stored locally only, not a public review database.
+Static Vercel portal. Routes: /, /projects, /downloads, /dev, /creators, /support. Rewrites serve index.html; the route controller handles history and legacy hash navigation. Existing catalogue, project details, search, downloads, creator directory, map and support preserved. Developer media are compressed WebP versions of supplied images. Social links are direct links, not live statistics. Reduced motion skips the intro and animated banner.
