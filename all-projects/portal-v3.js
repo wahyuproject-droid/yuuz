@@ -31,18 +31,36 @@ if(focus&&changed)pane.focus({preventScroll:true});
 if(anchor)requestAnimationFrame(()=>byId(anchor)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth'}));else if(changed)window.scrollTo({top:0,behavior:'instant'});
 }
 function fromURL(focus){const route=resolve();transitionTo(route.key,route.anchor,focus)}
-function transitionTo(key,anchor,focus){
+const vortex=document.createElement('div');
+vortex.className='route-vortex';vortex.hidden=true;vortex.setAttribute('aria-hidden','true');
+const blades=Array.from({length:6},(_,i)=>'<path transform="rotate('+(i*60)+' 500 500)" d="M500 500 C 350 460 355 235 720 -80 L 1040 -80 C 570 230 545 385 500 500Z" fill="url(#vortex-blade)"/>').join('');
+const streaks=Array.from({length:6},(_,i)=>'<path transform="rotate('+(i*60)+' 500 500)" d="M500 500 C 350 460 355 235 720 -80" fill="none" stroke="url(#vortex-streak)" stroke-width="3"/>').join('');
+vortex.innerHTML='<div class="vortex-disc"><svg viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><linearGradient id="vortex-blade" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#b72b43"/><stop offset=".34" stop-color="#552132"/><stop offset="1" stop-color="#141218"/></linearGradient><linearGradient id="vortex-streak"><stop stop-color="#f4a4b1" stop-opacity=".55"/><stop offset="1" stop-color="#f05265" stop-opacity=".05"/></linearGradient></defs><circle cx="500" cy="500" r="710" fill="#111016"/>'+blades+streaks+'<circle cx="500" cy="500" r="10" fill="#f05265" opacity=".65"/></svg></div><div class="vortex-label"><strong>YUUZ<span>.</span></strong><small></small></div>';
+document.body.append(vortex);
+function clearVortex(){if(exitMotion){exitMotion.cancel();exitMotion=null}vortex.hidden=true;vortex.classList.remove('is-spinning','is-revealing')}
+async function transitionTo(key,anchor,focus){
  const ticket=++routeTicket;
- if(exitMotion){exitMotion.cancel();exitMotion=null}
- if(!active||key===active||reduced.matches||!views[active].animate){show(key,anchor,focus);return}
+ clearVortex();
+ if(!active||key===active||reduced.matches||typeof vortex.animate!=='function'){show(key,anchor,focus);return}
  const old=views[active];old.classList.remove('is-entering');clearTimeout(entranceTimer);
  const from=routes.findIndex(r=>r[0]===active),to=routes.findIndex(r=>r[0]===key);
  const direction=to>=from?1:-1;
  document.documentElement.style.setProperty('--page-direction',String(direction));
- const motion=old.animate([{opacity:1,transform:'translate3d(0,0,0)'},{opacity:0,transform:'translate3d('+(-direction*13)+'px,-4px,0) scale(.992)'}],{duration:135,easing:'cubic-bezier(.45,0,.75,.45)',fill:'forwards'});
- exitMotion=motion;
- motion.finished.catch(()=>{}).then(()=>{if(ticket!==routeTicket)return;motion.cancel();exitMotion=null;show(key,anchor,focus)});
+ vortex.style.setProperty('--vortex-turn',direction===1?'1turn':'-1turn');
+ vortex.querySelector('small').textContent=routes.find(r=>r[0]===key)?.[2]?.toUpperCase()||'YUUZ';
+ vortex.hidden=false;vortex.classList.add('is-spinning');
+ try{
+  const cover=vortex.animate([{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(76% at 50% 50%)'}],{duration:340,easing:'cubic-bezier(.54,0,.2,1)',fill:'both'});
+  exitMotion=cover;await cover.finished;if(ticket!==routeTicket)return;
+  show(key,anchor,focus);
+  vortex.classList.add('is-revealing');
+  const reveal=vortex.animate([{clipPath:'circle(76% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)'}],{duration:380,easing:'cubic-bezier(.55,0,.2,1)',fill:'both'});
+  exitMotion=reveal;cover.cancel();await reveal.finished;
+ }catch(e){if(ticket===routeTicket&&active!==key)show(key,anchor,focus)}
+ finally{if(ticket===routeTicket)clearVortex()}
 }
+if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){++routeTicket;clearVortex();const r=resolve();show(r.key,r.anchor,false)}});
+
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators'].includes(hash)?hash:null)});
 window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);

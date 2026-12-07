@@ -302,3 +302,20 @@ body.dark{--dock-surface:rgba(27,27,32,.94);--dock-border:#39393f}
 }
 @media(max-width:360px){.top>.nav a{flex-direction:column;font-size:10px;gap:3px;padding:7px 2px}}
 @media(min-width:900px){.top>.nav{box-shadow:none}}
+
+/* V11 / cinematic vortex page transition; original YuuZ graphics. */
+.route-vortex[hidden]{display:none!important}
+.route-vortex{position:fixed;inset:0;overflow:hidden;z-index:900;isolation:isolate;pointer-events:none;display:grid;place-items:center;background:#111016;clip-path:circle(0% at 50% 50%)}
+.vortex-disc{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;transform:translate(-50%,-50%) rotate(0turn);transform-origin:center;opacity:.95;will-change:transform}
+.vortex-disc svg{width:100%;height:100%;display:block;stroke:none}
+.route-vortex.is-spinning .vortex-disc{animation:route-vortex-spin .82s cubic-bezier(.23,.68,.28,1) both}
+@keyframes route-vortex-spin{from{transform:translate(-50%,-50%) rotate(0turn) scale(.77)}to{transform:translate(-50%,-50%) rotate(var(--vortex-turn,1turn)) scale(1.05)}}
+.vortex-label{position:relative;z-index:2;text-align:center;display:grid;gap:8px;opacity:0;color:#fff;text-shadow:0 2px 14px #0008}
+.vortex-label strong{font-family:"Space Grotesk",Manrope,Arial,sans-serif;font-size:clamp(38px,9vw,64px);font-weight:900;letter-spacing:-.08em;line-height:1}
+.vortex-label strong span{color:#f05265}
+.vortex-label small{font-size:10px;font-weight:700;letter-spacing:.24em}
+.route-vortex.is-spinning .vortex-label{animation:vortex-label-in .34s .10s ease both}
+.route-vortex.is-revealing .vortex-label{animation:vortex-label-out .24s ease both}
+@keyframes vortex-label-in{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+@keyframes vortex-label-out{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.route-vortex{display:none!important}}

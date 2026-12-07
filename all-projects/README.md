@@ -5,3 +5,5 @@ Static Vercel portal. Four main tabs: Home (/), APK (/apk), Website (/website), 
 V7: all websites appear directly, without search or category filters. Page motion uses a short cancellable exit followed by staggered entrance animations; decorative lighting is limited to fine pointers and reduced motion is respected.
 
 V8: removed duplicate project logo strip from Dev; desktop uses header navigation, two-column home and developer layouts, and wider catalogues. Mobile keeps the existing navigation and visual style. Original GIF and links remain unchanged.
+
+V11: custom six-blade rotating vortex between tabs, with a 340ms cover and 380ms reveal; route changes happen at full coverage. Fast repeat taps cancel previous animations, reduced-motion users navigate immediately. No external animation assets or dependencies.
