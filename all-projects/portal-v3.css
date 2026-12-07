@@ -108,3 +108,6 @@ body{background:radial-gradient(ellipse at 48% 0%,var(--portal-glow),transparent
 @media(min-width:700px){.dev-profile{max-width:560px}.dev-banner{max-height:none}}
 @media(max-width:650px){.dev-profile{margin-bottom:34px}.dev-content{padding:0 17px 18px}.dev-card{border-radius:20px}.dev-avatar{width:82px;height:82px;margin-top:-30px}.dev-identity{gap:11px;min-height:52px}.dev-identity-text h2{font-size:26px}.nav{width:min(410px,calc(100% - 20px));gap:2px;padding:6px}.nav a{padding:9px 4px;font-size:10px}.dev-page-title{margin-bottom:17px}}
 @media(prefers-reduced-motion:reduce){.dev-banner img{display:block}.dev-banner-shine{animation:none;display:none}.nav a,.dev-social{transition:none}}
+
+/* Original snow banner proportions, without artificial shine or stretch. */
+.dev-banner{aspect-ratio:498/278;max-height:none;background:#181818}.dev-banner img{object-fit:contain;object-position:center;filter:none}.dev-banner:after{display:none}
