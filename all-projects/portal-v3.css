@@ -435,3 +435,40 @@ body{padding-top:var(--header-space)}
 @keyframes fx-flap-left{0%,100%{transform:rotate(16deg) scaleY(.65)}50%{transform:rotate(-19deg) scaleY(1.1)}}
 @keyframes fx-flap-right{0%,100%{transform:rotate(-16deg) scaleY(.65)}50%{transform:rotate(19deg) scaleY(1.1)}}
 @media(prefers-reduced-motion:reduce){.profile-fx{display:none!important}}
+
+/* V20: close-up shadow apparition behind fogged glass and a feather-filled raven flyby. */
+.fx-screen{background:radial-gradient(ellipse at 23% 34%,#b6b6b66e 0%,transparent 46%),linear-gradient(135deg,#757575d9,#161616e6 72%)}
+.fx-fog{background:radial-gradient(ellipse at 20% 12%,#e0e0e078,transparent 65%),radial-gradient(ellipse at 70% 90%,#bbb7,transparent 65%);filter:blur(10px)}
+.fx-soul{width:112%;right:-20%;top:8%;transform-origin:75% 50%;filter:drop-shadow(0 0 12px #000b) blur(.65px)}
+.fx-soul .soul-face{filter:contrast(1.3)}
+.fx-soul .soul-hand{filter:brightness(1.18) drop-shadow(0 0 5px #ddd8)}
+.profile-fx.is-playing .fx-screen{animation:fx-v20-screen 6.4s ease both}
+.profile-fx.is-playing .fx-fog{animation:fx-v20-fog 6.4s ease both}
+.profile-fx.is-playing .fx-soul{animation:fx-v20-soul 3.5s cubic-bezier(.2,.65,.24,1) both}
+.profile-fx.is-playing .soul-hand{animation:fx-v20-hand 3.5s ease both}
+.profile-fx.is-playing .soul-face{animation:fx-v20-face 3.5s ease both}
+@keyframes fx-v20-screen{0%,100%{opacity:0}8%,37%{opacity:.84}48%{opacity:.65}57%,77%{opacity:.55}94%{opacity:0}}
+@keyframes fx-v20-fog{0%,100%{opacity:0;transform:translate3d(0,25px,0) scale(1.06)}10%,35%{opacity:.3}52%,75%{opacity:.84;transform:translate3d(-8px,-12px,0) scale(1.13)}94%{opacity:0;transform:translate3d(6px,-35px,0) scale(1.18)}}
+@keyframes fx-v20-soul{0%{opacity:0;transform:translate3d(32%,18%,0) rotate(-15deg) scale(.82)}17%{opacity:.93;transform:translate3d(1%,1%,0) rotate(-12deg) scale(1)}40%,63%{opacity:.98;transform:translate3d(-5%,-2%,0) rotate(-8deg) scale(1.06)}83%{opacity:.6;transform:translate3d(10%,6%,0) rotate(-13deg) scale(1.07)}100%{opacity:0;transform:translate3d(24%,14%,0) rotate(-16deg) scale(.99)}}
+@keyframes fx-v20-hand{0%{transform:translate(-18px,105px) rotate(-11deg) scale(.8)}35%{transform:translate(-6px,2px) rotate(-5deg) scale(1.05)}58%{transform:translate(-10px,-5px) rotate(-3deg) scale(1.1)}100%{transform:translate(-20px,90px) rotate(-13deg) scale(.9)}}
+@keyframes fx-v20-face{0%{transform:rotate(-10deg)}48%,65%{transform:rotate(-5deg) scale(1.08)}100%{transform:rotate(-12deg)}}
+.fx-glass-trails{position:absolute;inset:0;pointer-events:none;opacity:0}
+.fx-glass-trails i{position:absolute;top:36%;left:calc(18% + var(--n,0)*7%);width:3%;height:32%;border-radius:90%;background:linear-gradient(#eee0,#eee6,#eee0);filter:blur(2.5px);transform:rotate(-15deg)}
+.fx-glass-trails i:nth-child(2){--n:1;top:33%}.fx-glass-trails i:nth-child(3){--n:2;top:31%}.fx-glass-trails i:nth-child(4){--n:3;top:37%}
+.profile-fx.is-playing .fx-glass-trails{animation:fx-trails 3.5s ease both}
+@keyframes fx-trails{0%,18%,100%{opacity:0;transform:translateY(-20px)}38%{opacity:.65}70%{opacity:.32;transform:translateY(14px)}}
+.raven-0{--ry:61%;--rw:94%;--delay:2.85s;--dur:2.35s;--from:-115%;--to:145%;--lift:-87%;--turn:-34deg;filter:blur(2px)}
+.raven-1{--ry:35%;--rw:52%;--delay:3.02s;--dur:2.05s;--from:235%;--to:-150%;--lift:-105%;--turn:28deg;filter:blur(.8px)}
+.raven-2{--ry:28%;--rw:25%;--delay:3.17s;--dur:1.8s;--from:-125%;--to:520%;--lift:-100%;--turn:-20deg;filter:blur(.6px)}
+.raven-3{--ry:82%;--rw:78%;--delay:3.48s;--dur:2.35s;--from:160%;--to:-145%;--lift:-65%;--turn:25deg;filter:blur(3px)}
+.raven-4{--ry:45%;--rw:31%;--delay:3.56s;--dur:2.1s;--from:-130%;--to:450%;--lift:-140%;--turn:-26deg}
+.raven-5{--ry:20%;--rw:17%;--delay:3.8s;--dur:1.9s;--from:700%;--to:-140%;--lift:-100%;--turn:15deg;filter:blur(1px)}
+.raven-6{--ry:14%;--rw:12%;--delay:4s;--dur:1.6s;--from:-130%;--to:850%;--lift:-70%;--turn:-12deg;filter:blur(1px)}
+.profile-fx.is-playing .fx-wing-left{animation-duration:.39s;animation-iteration-count:17}
+.profile-fx.is-playing .fx-wing-right{animation-duration:.39s;animation-iteration-count:17}
+.fx-feathers{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.fx-feathers span{position:absolute;left:var(--fx);top:var(--fy);width:var(--fs);opacity:0}
+.fx-feathers svg{width:100%;height:auto;stroke:none;filter:blur(.55px)}
+.profile-fx.is-playing .fx-feathers span{animation:fx-feather-fall 2.4s var(--fd) ease-out both}
+@keyframes fx-feather-fall{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(var(--fr))}16%{opacity:.82}66%{opacity:.7;transform:translate3d(-35px,170px,0) rotate(calc(var(--fr) + 130deg))}100%{opacity:0;transform:translate3d(28px,290px,0) rotate(calc(var(--fr) + 280deg))}}
+@media(hover:hover){.profile-fx.is-playing{transition:opacity .25s}.dev-card:hover .profile-fx.is-playing{opacity:.76}}
