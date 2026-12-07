@@ -274,3 +274,12 @@ body{background:radial-gradient(ellipse at 48% 0%,var(--portal-glow),transparent
 @media(max-width:899px){
  .top>.nav{position:fixed}
 }
+
+/* V9: fully opaque navigation, readable above scrolling content. */
+:root{--dock-surface:#fafafa;--dock-border:#dedde1;--dock-text:#53535b;--dock-selected:#f8e1e5;--dock-shadow:0 8px 30px #00000018}
+body.dark{--dock-surface:#1b1b20;--dock-border:#39393f;--dock-text:#c5c5cd;--dock-selected:#39252e;--dock-shadow:0 10px 30px #00000066}
+.nav{background:var(--dock-surface);opacity:1;border:1px solid var(--dock-border);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--dock-shadow),inset 0 1px 0 #ffffff0b;isolation:isolate}
+.nav a{color:var(--dock-text)}
+.nav a.active{color:var(--accent);background:transparent;box-shadow:none}
+.nav-motion-indicator{background:var(--dock-selected);box-shadow:inset 0 0 0 1px var(--dock-border)}
+@media(min-width:900px){.nav{box-shadow:none}}
