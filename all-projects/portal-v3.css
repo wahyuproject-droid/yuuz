@@ -398,3 +398,30 @@ body{padding-top:var(--header-space)}
 @keyframes dragon-embers{0%,100%{opacity:.25;transform:translateY(3px)}50%{opacity:.9;transform:translateY(-3px)}}
 @media(max-width:650px){.dragon-eclipse-frame{margin-bottom:30px}.dev-page-title{margin-bottom:clamp(84px,24vw,115px)}}
 @media(prefers-reduced-motion:reduce){.dragon-eclipse,.dragon-coil,.dragon-head,.dragon-flames,.dragon-bottom-flames,.dragon-embers{animation:none!important}}
+
+/* V18: original monochrome profile effects, confined to developer card. */
+.dev-card{isolation:isolate;overflow:hidden}
+.profile-fx{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none}
+.profile-entity{position:absolute;right:-8%;top:5%;width:clamp(120px,49%,250px);opacity:0;transform:translate3d(45%,6%,0) rotate(-9deg);filter:drop-shadow(0 0 8px #bcbcbc55);animation:shadow-visit 15s ease-in-out infinite}
+.profile-entity svg,.profile-crow svg{width:100%;height:auto;display:block;overflow:visible;stroke-linejoin:round}
+.shade-head{transform-origin:160px 230px;animation:shade-lean 4s ease-in-out infinite}
+.shade-hand{transform-origin:68px 290px;animation:shade-reach 3.2s ease-in-out infinite}
+@keyframes shadow-visit{0%,8%,45%,100%{opacity:0;transform:translate3d(45%,6%,0) rotate(-9deg)}16%{opacity:.46;transform:translate3d(4%,0,0) rotate(0)}26%{opacity:.58;transform:translate3d(-4%,0,0) rotate(1deg)}36%{opacity:.23;transform:translate3d(10%,1%,0) rotate(-2deg)}}
+@keyframes shade-lean{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes shade-reach{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(4deg) translateY(-4px)}}
+.profile-crows{position:absolute;inset:0;overflow:hidden}
+.profile-crow{position:absolute;left:-32%;top:var(--crow-y);width:var(--crow-size);opacity:0;animation:crow-flight var(--crow-speed) linear infinite;animation-delay:var(--crow-delay);filter:drop-shadow(0 1px 1px #ddd4)}
+.crow-0{--crow-y:9%;--crow-size:25%;--crow-speed:12s;--crow-delay:2s}
+.crow-1{--crow-y:26%;--crow-size:17%;--crow-speed:13s;--crow-delay:4.2s}
+.crow-2{--crow-y:3%;--crow-size:13%;--crow-speed:14s;--crow-delay:5.1s}
+.crow-3{--crow-y:37%;--crow-size:22%;--crow-speed:15s;--crow-delay:7.8s}
+.crow-4{--crow-y:17%;--crow-size:12%;--crow-speed:12s;--crow-delay:9.6s}
+@keyframes crow-flight{0%,5%{opacity:0;left:-32%;transform:translateY(25px) rotate(-10deg)}10%{opacity:.78}28%{opacity:.68;transform:translateY(-18px) rotate(6deg)}42%{opacity:0;left:110%;transform:translateY(-45px) rotate(-9deg)}100%{opacity:0;left:110%}}
+.crow-wing{transform-box:view-box;transform-origin:65px 42px;animation:crow-flap .58s ease-in-out infinite}
+.crow-wing-right{animation-name:crow-flap-right}
+@keyframes crow-flap{0%,100%{transform:rotate(13deg) scaleY(.8)}50%{transform:rotate(-18deg) scaleY(1.15)}}
+@keyframes crow-flap-right{0%,100%{transform:rotate(-13deg) scaleY(.8)}50%{transform:rotate(18deg) scaleY(1.15)}}
+/* Keep the identity and links above the decoration, not underneath it. */
+.dev-content{z-index:4}
+.portal-view[hidden] .profile-fx *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.profile-fx{display:none!important}}
