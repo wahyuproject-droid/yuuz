@@ -335,3 +335,21 @@ body{padding-top:var(--header-space)}
 }
 @media(max-width:360px){:root{--header-space:155px}}
 @media(min-width:900px){.portal-view:not([data-view="home"]){padding-top:26px}}
+
+/* V13: original dark avatar ornament, inspired by animated profile frames. */
+.avatar-decor{--avatar-size:96px;--avatar-overlap:40px;position:relative;isolation:isolate;flex:none;width:var(--avatar-size);height:var(--avatar-size);margin-top:calc(-1 * var(--avatar-overlap));margin-right:5px;z-index:2}
+.avatar-decor>.dev-avatar{position:relative;display:block;width:100%;height:100%;margin:0;border:3px solid #282431;box-shadow:0 0 0 1px #89769a,0 5px 16px #0007;background:#17151d;z-index:1}
+.avatar-decor:before{content:"";position:absolute;inset:-14%;z-index:0;border-radius:50%;background:radial-gradient(ellipse,#56416877 20%,#2e233c70 48%,transparent 73%);animation:avatar-aura 3.6s ease-in-out infinite;pointer-events:none}
+.avatar-ornament{position:absolute;z-index:2;inset:-19%;pointer-events:none}
+.avatar-ornament svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px #0009)}
+.avatar-orbit,.avatar-thorns,.avatar-sparks{transform-origin:80px 80px;transform-box:view-box}
+.avatar-orbit{animation:avatar-orbit 12s linear infinite}
+.avatar-thorns{animation:avatar-breathe 4s ease-in-out infinite}
+.avatar-sparks{animation:avatar-sparks 3s ease-in-out infinite}
+@keyframes avatar-orbit{to{transform:rotate(360deg)}}
+@keyframes avatar-breathe{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.025) rotate(2deg)}}
+@keyframes avatar-aura{0%,100%{opacity:.55;transform:scale(.96)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes avatar-sparks{0%,100%{opacity:.38;transform:translateY(1px)}50%{opacity:1;transform:translateY(-3px)}}
+@media(max-width:650px){.avatar-decor{--avatar-size:82px;--avatar-overlap:30px;margin-right:3px}}
+@media(min-width:900px){.avatar-decor{--avatar-size:100px}}
+@media(prefers-reduced-motion:reduce){.avatar-decor:before,.avatar-orbit,.avatar-thorns,.avatar-sparks{animation:none!important}}
