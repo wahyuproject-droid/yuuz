@@ -399,29 +399,39 @@ body{padding-top:var(--header-space)}
 @media(max-width:650px){.dragon-eclipse-frame{margin-bottom:30px}.dev-page-title{margin-bottom:clamp(84px,24vw,115px)}}
 @media(prefers-reduced-motion:reduce){.dragon-eclipse,.dragon-coil,.dragon-head,.dragon-flames,.dragon-bottom-flames,.dragon-embers{animation:none!important}}
 
-/* V18: original monochrome profile effects, confined to developer card. */
-.dev-card{isolation:isolate;overflow:hidden}
-.profile-fx{position:absolute;inset:0;z-index:3;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none}
-.profile-entity{position:absolute;right:-8%;top:5%;width:clamp(120px,49%,250px);opacity:0;transform:translate3d(45%,6%,0) rotate(-9deg);filter:drop-shadow(0 0 8px #bcbcbc55);animation:shadow-visit 15s ease-in-out infinite}
-.profile-entity svg,.profile-crow svg{width:100%;height:auto;display:block;overflow:visible;stroke-linejoin:round}
-.shade-head{transform-origin:160px 230px;animation:shade-lean 4s ease-in-out infinite}
-.shade-hand{transform-origin:68px 290px;animation:shade-reach 3.2s ease-in-out infinite}
-@keyframes shadow-visit{0%,8%,45%,100%{opacity:0;transform:translate3d(45%,6%,0) rotate(-9deg)}16%{opacity:.46;transform:translate3d(4%,0,0) rotate(0)}26%{opacity:.58;transform:translate3d(-4%,0,0) rotate(1deg)}36%{opacity:.23;transform:translate3d(10%,1%,0) rotate(-2deg)}}
-@keyframes shade-lean{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
-@keyframes shade-reach{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(4deg) translateY(-4px)}}
-.profile-crows{position:absolute;inset:0;overflow:hidden}
-.profile-crow{position:absolute;left:-32%;top:var(--crow-y);width:var(--crow-size);opacity:0;animation:crow-flight var(--crow-speed) linear infinite;animation-delay:var(--crow-delay);filter:drop-shadow(0 1px 1px #ddd4)}
-.crow-0{--crow-y:9%;--crow-size:25%;--crow-speed:12s;--crow-delay:2s}
-.crow-1{--crow-y:26%;--crow-size:17%;--crow-speed:13s;--crow-delay:4.2s}
-.crow-2{--crow-y:3%;--crow-size:13%;--crow-speed:14s;--crow-delay:5.1s}
-.crow-3{--crow-y:37%;--crow-size:22%;--crow-speed:15s;--crow-delay:7.8s}
-.crow-4{--crow-y:17%;--crow-size:12%;--crow-speed:12s;--crow-delay:9.6s}
-@keyframes crow-flight{0%,5%{opacity:0;left:-32%;transform:translateY(25px) rotate(-10deg)}10%{opacity:.78}28%{opacity:.68;transform:translateY(-18px) rotate(6deg)}42%{opacity:0;left:110%;transform:translateY(-45px) rotate(-9deg)}100%{opacity:0;left:110%}}
-.crow-wing{transform-box:view-box;transform-origin:65px 42px;animation:crow-flap .58s ease-in-out infinite}
-.crow-wing-right{animation-name:crow-flap-right}
-@keyframes crow-flap{0%,100%{transform:rotate(13deg) scaleY(.8)}50%{transform:rotate(-18deg) scaleY(1.15)}}
-@keyframes crow-flap-right{0%,100%{transform:rotate(-13deg) scaleY(.8)}50%{transform:rotate(18deg) scaleY(1.15)}}
-/* Keep the identity and links above the decoration, not underneath it. */
-.dev-content{z-index:4}
-.portal-view[hidden] .profile-fx *{animation-play-state:paused}
+
+/* V19: cinematic, full-card overlay that finishes rather than looping. */
+.profile-fx{position:absolute;inset:0;z-index:8;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none;visibility:hidden}
+.profile-fx.is-playing{visibility:visible}
+.fx-screen,.fx-fog,.fx-flock{position:absolute;inset:0;opacity:0}
+.fx-screen{background:radial-gradient(ellipse at 70% 40%,#8b8b8b99,#070707e8 85%)}
+.fx-fog svg{width:100%;height:100%;display:block;stroke:none}
+.fx-soul{position:absolute;right:-9%;top:9%;width:93%;height:auto;opacity:0;transform-origin:75% 70%;filter:drop-shadow(0 3px 8px #000b)}
+.fx-soul svg,.fx-raven svg{width:100%;height:auto;display:block;stroke:none;overflow:visible}
+.profile-fx.is-playing .fx-screen{animation:fx-screen 5.4s ease both}
+.profile-fx.is-playing .fx-fog{animation:fx-fog 5.4s ease both}
+.profile-fx.is-playing .fx-soul{animation:fx-soul 2.95s cubic-bezier(.2,.65,.24,1) both}
+.profile-fx.is-playing .soul-hand{transform-origin:100px 390px;animation:fx-reach 2.95s ease both}
+.profile-fx.is-playing .soul-face{transform-origin:220px 250px;animation:fx-face 2.95s ease both}
+@keyframes fx-screen{0%,100%{opacity:0}12%,36%{opacity:.78}53%{opacity:.55}76%{opacity:.2}91%{opacity:0}}
+@keyframes fx-fog{0%,100%{opacity:0;transform:translateY(20px)}14%,42%{opacity:.56}65%{opacity:.7;transform:translateY(-18px)}90%{opacity:0;transform:translateY(-30px)}}
+@keyframes fx-soul{0%{opacity:0;transform:translate3d(36%,8%,0) rotate(-12deg) scale(.86)}20%{opacity:.8;transform:translate3d(5%,1%,0) rotate(-4deg) scale(1)}47%,64%{opacity:.92;transform:translate3d(-4%,-1%,0) rotate(1deg) scale(1.04)}100%{opacity:0;transform:translate3d(25%,4%,0) rotate(-7deg) scale(1.1)}}
+@keyframes fx-reach{0%{transform:translate(-20px,36px) rotate(-12deg)}45%,65%{transform:translate(0,0) rotate(2deg)}100%{transform:translate(-10px,35px) rotate(-7deg)}}
+@keyframes fx-face{0%,100%{transform:rotate(-5deg)}45%,65%{transform:rotate(1deg) scale(1.04)}}
+.profile-fx.is-playing .fx-flock{opacity:1}
+.fx-raven{position:absolute;top:var(--ry);left:0;width:var(--rw);opacity:0;transform-origin:center;filter:drop-shadow(0 1px 2px #ddd4)}
+.raven-0{--ry:52%;--rw:67%;--delay:2.18s;--dur:2.05s;--from:-110%;--to:160%;--lift:-125%;--turn:-23deg}
+.raven-1{--ry:40%;--rw:40%;--delay:2.42s;--dur:1.92s;--from:260%;--to:-140%;--lift:-150%;--turn:24deg}
+.raven-2{--ry:22%;--rw:23%;--delay:2.53s;--dur:1.55s;--from:-120%;--to:550%;--lift:-110%;--turn:-15deg}
+.raven-3{--ry:67%;--rw:53%;--delay:2.76s;--dur:2.13s;--from:210%;--to:-140%;--lift:-110%;--turn:16deg}
+.raven-4{--ry:48%;--rw:29%;--delay:2.88s;--dur:1.7s;--from:-130%;--to:470%;--lift:-210%;--turn:-20deg}
+.raven-5{--ry:26%;--rw:16%;--delay:3.05s;--dur:1.65s;--from:700%;--to:-140%;--lift:-110%;--turn:15deg}
+.raven-6{--ry:12%;--rw:13%;--delay:3.2s;--dur:1.6s;--from:-130%;--to:850%;--lift:-70%;--turn:-12deg}
+.profile-fx.is-playing .fx-raven{animation:fx-raven-flight var(--dur) var(--delay) cubic-bezier(.3,.45,.55,.8) both}
+@keyframes fx-raven-flight{0%{opacity:0;transform:translate3d(var(--from),35%,0) rotate(4deg) scale(.88)}12%{opacity:.95}72%{opacity:.94}100%{opacity:0;transform:translate3d(var(--to),var(--lift),0) rotate(var(--turn)) scale(1.1)}}
+.fx-wing{transform-box:view-box;transform-origin:90px 65px}
+.profile-fx.is-playing .fx-wing-left{animation:fx-flap-left .52s ease-in-out 11}
+.profile-fx.is-playing .fx-wing-right{animation:fx-flap-right .52s ease-in-out 11}
+@keyframes fx-flap-left{0%,100%{transform:rotate(16deg) scaleY(.65)}50%{transform:rotate(-19deg) scaleY(1.1)}}
+@keyframes fx-flap-right{0%,100%{transform:rotate(-16deg) scaleY(.65)}50%{transform:rotate(19deg) scaleY(1.1)}}
 @media(prefers-reduced-motion:reduce){.profile-fx{display:none!important}}
