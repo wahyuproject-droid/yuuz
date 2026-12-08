@@ -802,3 +802,15 @@ body.portal-fixed-header>main.wrap{margin:0 auto}
 .portal-view.is-entering .profile-frame{animation:portal-card-in .65s cubic-bezier(.16,1,.3,1) both}
 @media(max-width:650px){.portal-view[data-view="dev"]:not([hidden]){padding-top:10px}.dev-profile>.dev-page-title{margin-bottom:5px}.profile-frame.dragon-eclipse-frame{margin-inline:4px}.profile-frame-rail{width:11px}.profile-frame-rail.left{left:-4px}.profile-frame-rail.right{right:-4px}.dev-content{padding-bottom:19px}}
 @media(prefers-reduced-motion:reduce){.b33-mist,.df-eye,.profile-frame-base .gf-eclipse,.profile-frame-base .gf-clouds{animation:none!important}}
+
+/* V34: silver/gray/black delivery intro and sculpted oriental dragon. */
+.intro.delivery-intro,.intro.delivery-cinema,.intro.delivery-real3d{background:#101010;filter:grayscale(1)}
+.intro.delivery-intro:before,.intro.delivery-cinema:before{background:radial-gradient(ellipse at 50% 64%,#77777730,transparent 55%),radial-gradient(ellipse at 50% 20%,#ffffff0a,transparent 65%)}
+.intro.delivery-real3d:before{display:none}
+.yuuz-cinema-stage:after{background:radial-gradient(ellipse at center,transparent 44%,#101010 99%)}
+.yuuz-cinema-caption{color:#c4c4c4}
+.profile-frame-crest .df-dragon-head{filter:drop-shadow(0 1px 1px #000a)}
+.profile-frame-crest .df-dragon-body{filter:drop-shadow(0 1px 1px #0008)}
+.profile-frame-crest .df-dragon-head,.profile-frame-crest .df-dragon-body,.profile-frame-crest .b33-jaw,.profile-frame-crest .b33-whiskers{animation:none;transform-box:view-box}
+.profile-frame-crest .df-eye{animation:b33-eye 3.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.profile-frame-crest .df-eye{animation:none!important}}
