@@ -775,3 +775,30 @@ body.portal-fixed-header>main.wrap{margin:0 auto}
 @keyframes v32-spectre{0%,100%{opacity:0;transform:translate(15%,5%) scale(.92)}28%{opacity:.46;transform:translate(3%,0) scale(1)}55%{opacity:.52;transform:translate(-4%,-2%) scale(1.03)}80%{opacity:.27;transform:translate(5%,-4%) scale(1.06)}}
 @media(max-width:650px){.portal-view[data-view="dev"]:not([hidden]){padding-top:14px}.dev-profile>.dev-page-title{margin-bottom:7px}.profile-frame.dragon-eclipse-frame{padding:0;margin-inline:3px}.profile-frame.dragon-eclipse-frame>.profile-frame-crest{height:auto;max-height:58px}.profile-frame.dragon-eclipse-frame>.profile-frame-base{height:auto;max-height:36px}.dev-content{padding-bottom:19px}.profile-frame-core>.dev-card{border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.profile-fx{display:none!important}}
+
+/* V33 — full-size silver procession frame, articulated barongsai-style dragon. */
+.portal-view[data-view="dev"]:not([hidden]){padding-top:12px}
+.dev-profile>.dev-page-title{margin:0 0 5px}
+.profile-frame.dragon-eclipse-frame{display:grid;grid-template-rows:auto auto auto;gap:0;margin:0 5px 12px;padding:0;container-type:inline-size}
+.profile-frame.dragon-eclipse-frame>.profile-frame-crest{grid-row:1;position:relative;aspect-ratio:420/126;height:auto;max-height:none;width:100%;margin:0 0 -2px;overflow:visible}
+.profile-frame.dragon-eclipse-frame>.profile-frame-base{grid-row:3;position:relative;aspect-ratio:420/74;height:auto;max-height:none;width:100%;margin:-2px 0 0;overflow:visible}
+.profile-frame-crest svg,.profile-frame-base svg{width:100%;height:auto;display:block;overflow:visible;transform:none;filter:drop-shadow(0 2px 2px #0009)}
+.profile-frame-crest .df-dragon-head,.profile-frame-crest .df-dragon-body{filter:none;animation:none;transform-origin:0 0}
+.profile-frame-crest .df-dragon-head,.profile-frame-crest .df-dragon-body,.profile-frame-crest .tight-dragon{transform-box:view-box}
+.b33-mist{animation:b33-mist 4.4s ease-in-out infinite;transform-origin:210px 90px}
+@keyframes b33-mist{0%,100%{opacity:.5;transform:scale(.97)}50%{opacity:.95;transform:scale(1.04)}}
+.df-eye{animation:b33-eye 3.2s ease-in-out infinite}
+@keyframes b33-eye{0%,100%{opacity:.78}40%,65%{opacity:1}}
+.profile-frame-core{grid-row:2;padding:2px;border-radius:17px;isolation:isolate;background:linear-gradient(125deg,#454545,#9c9c9c 12%,#1c1c1c 27%,#6a6a6a 60%,#151515 82%,#929292)}
+.profile-frame-core>.dev-card{border-radius:15px}
+.profile-frame-rail{top:0;bottom:0;width:13px;opacity:.82}
+.profile-frame-rail.left{left:-5px}.profile-frame-rail.right{right:-5px}
+.frame-flow{opacity:.8}
+.dev-content{padding-bottom:20px}
+.profile-frame-base .gf-eclipse{animation:tight-eclipse 4.3s ease-in-out infinite}
+.profile-frame-base .gf-clouds{animation:v24-cloud 5.6s ease-in-out infinite}
+.profile-frame-base .gf-bones{opacity:1}
+.dev-atmosphere{opacity:.5}
+.portal-view.is-entering .profile-frame{animation:portal-card-in .65s cubic-bezier(.16,1,.3,1) both}
+@media(max-width:650px){.portal-view[data-view="dev"]:not([hidden]){padding-top:10px}.dev-profile>.dev-page-title{margin-bottom:5px}.profile-frame.dragon-eclipse-frame{margin-inline:4px}.profile-frame-rail{width:11px}.profile-frame-rail.left{left:-4px}.profile-frame-rail.right{right:-4px}.dev-content{padding-bottom:19px}}
+@media(prefers-reduced-motion:reduce){.b33-mist,.df-eye,.profile-frame-base .gf-eclipse,.profile-frame-base .gf-clouds{animation:none!important}}
