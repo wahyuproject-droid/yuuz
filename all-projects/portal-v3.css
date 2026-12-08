@@ -644,3 +644,13 @@ body:not(.dark) .github-activity [data-level="1"]{--gh-green:#9be9a8}body:not(.d
 @keyframes delivery-cinema-exit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.035)}}
 @media(max-width:600px){.delivery-cinema .delivery-stage{width:100%;padding:0}.delivery-cinema .delivery-scene{max-height:90dvh}}
 @media(prefers-reduced-motion:reduce){.intro.delivery-cinema{display:none!important}}
+
+/* V29: native WebGL cinematics with responsive stage and graceful fallback. */
+.intro.delivery-real3d{background:#101114;overflow:hidden}
+.intro.delivery-real3d:before{display:none}
+.yuuz-cinema-stage{position:relative;width:min(100vw,1120px);height:min(100dvh,760px);max-height:100%;overflow:hidden;isolation:isolate}
+.yuuz-cinema-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.yuuz-cinema-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 44%,#101114 99%);z-index:1}
+.yuuz-cinema-caption{position:absolute;z-index:2;top:67%;left:0;right:0;text-align:center;color:#c1c4ca;font:600 10px/1.5 Arial,sans-serif;letter-spacing:.48em;opacity:0;pointer-events:none}
+.intro.delivery-real3d .delivery-skip{z-index:4}
+@media(max-width:650px){.yuuz-cinema-stage{width:100vw;height:min(100dvh,115vw);max-height:100%}.yuuz-cinema-caption{font-size:9px;letter-spacing:.35em}}
