@@ -103,7 +103,7 @@ export function startDelivery(stage,{onFinish}) {
  if(t<1.55){box.position.copy(held);box.rotation.set(.03*load,courier.rotation.y,-.07*load)}
  else if(t<2.18){const p=part(t,1.55,2.18);box.position.set(mix(-1.00,.34,p),mix(1.29,.045,p)+Math.sin(p*Math.PI)*.88,mix(.80,.02,p));box.rotation.set(Math.sin(p*Math.PI)*.36,mix(.65,.05,p)+Math.sin(p*Math.PI)*.60,Math.sin(p*Math.PI)*.48)}
  else{const p=part(t,2.18,2.47);box.position.set(.34,.045+Math.sin(p*Math.PI)*.135,.02);box.rotation.set(Math.sin(p*Math.PI*2)*.08,.05,Math.sin(p*Math.PI*2)*.10)}
- let opening=ease(part(t,2.47,2.91));opening+=Math.sin(part(t,2.70,3.15)*Math.PI*3)*.065*(1-part(t,2.70,3.15));for(const {g,s,axis} of flaps)g.rotation[axis]=(axis==='x'?-s:s)*opening*2.55;
+ let opening=ease(part(t,2.47,2.91));opening+=Math.sin(part(t,2.70,3.15)*Math.PI*3)*.065*(1-part(t,2.70,3.15));for(const {g,s,axis} of flaps)g.rotation[axis]=(axis==='x'?s:-s)*opening*2.55;
  tape.visible=t<2.51;box.scale.setScalar(1-.34*smooth(part(t,3.87,4.46)));box.visible=t<4.46;
  const impact=part(t,2.18,2.86);rings.forEach((r,i)=>{r.scale.setScalar(.36+impact*(1.6+i*.45));r.material.opacity=t<2.18?0:(1-impact)*(.4-i*.12)});
  const burst=part(t,2.65,3.32);flash.intensity=t<2.65?0:Math.sin(burst*Math.PI)*12;
