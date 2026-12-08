@@ -631,3 +631,16 @@ body:not(.dark) .github-activity [data-level="1"]{--gh-green:#9be9a8}body:not(.d
 .portal-view.is-entering .hero-copy,.portal-view.is-entering .showcase,.portal-view.is-entering .profile-frame{animation-duration:.75s}
 @media(hover:hover) and (pointer:fine){.catalog-card,.destination-card{transition:transform .42s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .25s}.destination-card:hover{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.intro.delivery-intro{display:none!important}.nav a,.catalog-actions .button,.destination-card,.dev-social,.nav-motion-indicator{transition:none!important}.nav a:active,.catalog-actions .button:active,.destination-card:active,.dev-social:active{transform:none}}
+
+/* V28: one continuous cinematic timeline; actual perspective-projected parcel faces. */
+.intro.delivery-cinema{background:#090a0c}
+.intro.delivery-cinema:before{background:radial-gradient(ellipse at 50% 64%,#42302555,transparent 52%),radial-gradient(ellipse at 50% 20%,#ffffff0a,transparent 68%)}
+.delivery-cinema .delivery-stage{width:min(100%,920px);padding:0}
+.delivery-cinema .delivery-scene{max-height:88dvh;overflow:visible}
+.delivery-cinema .delivery-courier,.delivery-cinema .delivery-person,.delivery-cinema .delivery-leg-front,.delivery-cinema .delivery-leg-back,.delivery-cinema .delivery-arm-front,.delivery-cinema .delivery-arm-back{animation:none!important;transform-box:view-box}
+.delivery-cinema .parcel-letter{filter:drop-shadow(0 7px 5px #000a)}
+.delivery-cinema .delivery-skip{background:#121315;border-color:#ffffff1b;border-radius:100px;padding:9px 14px;font-size:11px;letter-spacing:.02em}
+.intro.delivery-cinema.is-leaving{animation:delivery-cinema-exit .38s cubic-bezier(.4,0,.2,1) both!important}
+@keyframes delivery-cinema-exit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.035)}}
+@media(max-width:600px){.delivery-cinema .delivery-stage{width:100%;padding:0}.delivery-cinema .delivery-scene{max-height:90dvh}}
+@media(prefers-reduced-motion:reduce){.intro.delivery-cinema{display:none!important}}
