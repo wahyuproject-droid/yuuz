@@ -37,19 +37,14 @@ let ghLastMonth=-1,ghLastLabel=-4;
 for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()+i);const pos=i+ghOffset,col=Math.floor(pos/7)+1,row=pos%7+1;const square=document.createElement('span');square.className='gh-square';square.dataset.level=String(1+((i*17+Math.floor(i/7)*3+Math.floor(i/23))%4));square.style.gridColumn=String(col);square.style.gridRow=String(row);square.style.setProperty('--gh-delay',Math.min(col*13,700)+'ms');square.title=ghDateFmt.format(day)+' — ilustrasi';ghFrag.append(square);if(day.getMonth()!==ghLastMonth){ghLastMonth=day.getMonth();if(col-ghLastLabel>=4){const label=document.createElement('span');label.textContent=ghMonthFmt.format(day);label.style.gridColumn=String(col);ghMonths.append(label);ghLastLabel=col}}}
 ghSquares.append(ghFrag);
 const homeAbout=document.createElement('section');homeAbout.className='obs-about-section';homeAbout.id='about-me';
-homeAbout.innerHTML='<div class="index-about-label"><span>02</span><span>ABOUT ME / BIO</span></div><article class="obs-about-card index-about-card"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><div><h3>YuuZ<span>.</span></h3><p>Independent developer</p></div></div><div class="obs-about-copy"><h2>Behind the name.</h2><p>Halo, aku YuuZ. Aku mengembangkan aplikasi Android, website, dan karya digital, dengan fokus pada pengalaman pengguna yang sederhana dan nyaman.</p><div class="obs-about-tags"><span>Android</span><span>Web development</span><span>Digital projects</span></div><a class="button obs-secondary" href="/dev" data-route="dev">Profil lengkap <span aria-hidden="true">↗</span></a></div></article>';
-// Distinct archive index: each existing catalog entry is a numbered editorial row.
-for(const section of [byId('projects'),byId('downloads')]){
- const cards=section.querySelectorAll('.catalog-card');
- cards.forEach((card,i)=>{const index=document.createElement('span');index.className='index-row-number';index.setAttribute('aria-hidden','true');index.textContent=String(i+1).padStart(2,'0');card.prepend(index);card.classList.add('index-entry')});
-}
+homeAbout.innerHTML='<div class="satin-heading"><h2>About me<span>.</span></h2><span>Developer / Indonesia</span></div><article class="obs-about-card satin-about-card"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><div><h3>YuuZ</h3><p>Independent developer</p></div></div><div class="obs-about-copy"><p>Halo, aku YuuZ. Aku mengembangkan aplikasi Android, website, dan karya digital dengan fokus pada pengalaman pengguna yang sederhana dan nyaman.</p><div class="obs-about-tags"><span>Android</span><span>Web development</span></div><a class="button obs-secondary" href="/dev" data-route="dev">Selengkapnya <span aria-hidden="true">↗</span></a></div></article>';
 const groups={home:[main.querySelector('.hero'),homeAbout],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 // Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
-const entranceSelector='.hero-copy,.index-emblem,.index-about-label,.sectionhead,.dev-page-title';
+const entranceSelector='.hero-copy,.satin-heading,.obs-about-card,.sectionhead,.catalog-card,.dev-page-title,.dev-card,.github-activity,.marquee-section,.location-section,#creators';
 let entranceObserver=null,motionUnlocked=false;
 function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
@@ -98,14 +93,14 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-index-v44')==='1';sessionStorage.setItem('yuuz-index-v44','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-satin-v45')==='1';sessionStorage.setItem('yuuz-satin-v45','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal','obs-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML="<div class=\"obs-intro-stage\"><div class=\"obs-intro-rule\"><i></i></div><div class=\"obs-intro-logo\"><div class=\"obs-letter-mask\"><span style=\"--n:0;--dx:-32px;--dy:66px;--rot:-10deg\">Y</span></div><div class=\"obs-letter-mask\"><span style=\"--n:1;--dx:-12px;--dy:-66px;--rot:7deg\">U</span></div><div class=\"obs-letter-mask\"><span style=\"--n:2;--dx:12px;--dy:66px;--rot:-7deg\">U</span></div><div class=\"obs-letter-mask\"><span style=\"--n:3;--dx:32px;--dy:-66px;--rot:10deg\">Z</span></div></div><div class=\"obs-intro-caption\">INDEPENDENT / PROJECT ARCHIVE</div><div class=\"obs-intro-progress\"><i></i></div><span class=\"obs-intro-edition\">YUUZ® <span>2026</span></span></div>";
+  intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML="<div class=\"satin-intro-stage\"><div class=\"satin-intro-name\"><span style=\"--n:0\">Y</span><span style=\"--n:1\">u</span><span style=\"--n:2\">u</span><span style=\"--n:3\">Z</span><span class=\"satin-intro-dot\" style=\"--n:4\">.</span></div><div class=\"satin-intro-line\"><i></i></div></div>";
   let done=false,timer=0;
   function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2150);
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,1800);
  }else{intro.remove();unlockStudioMotion()}
 }else unlockStudioMotion();
 })();
