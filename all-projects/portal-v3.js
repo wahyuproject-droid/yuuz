@@ -147,16 +147,16 @@ function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
  const items=[...pane.querySelectorAll(entranceSelector)];
  if(entranceObserver)entranceObserver.disconnect();
- items.forEach(el=>el.classList.remove('studio-revealed'));
+ items.forEach(el=>{el.classList.remove('studio-revealed');el.classList.remove('studio-in-view39')});
  if(typeof IntersectionObserver==='function'){
   entranceObserver=new IntersectionObserver(entries=>{
    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*42+'ms');el.classList.add('studio-revealed');entranceObserver.unobserve(el)})
+   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*42+'ms');el.classList.add('studio-revealed','studio-in-view39');entranceObserver.unobserve(el)})
   },{threshold:.10,rootMargin:'0px 0px -8px 0px'});
   items.forEach(el=>entranceObserver.observe(el));
- }else items.forEach(el=>el.classList.add('studio-revealed'));
+ }else items.forEach(el=>el.classList.add('studio-revealed','studio-in-view39'));
 }
-function unlockStudioMotion(){motionUnlocked=true;motionIntroReady=true;observeMotion(views[active]);updateMotion()}
+function unlockStudioMotion(){motionUnlocked=true;motionIntroReady=true;observeMotion(views[active]);updateMotion();document.body.classList.add('studio-motion-ready39')}
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
@@ -191,14 +191,14 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-argent-v38')==='1';sessionStorage.setItem('yuuz-argent-v38','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-argent-v39')==='1';sessionStorage.setItem('yuuz-argent-v39','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal','argent-v38');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML='<div class="argent-stage38"><div class="argent-crosshair38"></div><div class="argent-silverring38"></div><div class="argent-silverring38 ring-two"></div><div class="argent-metal38"><span style="--i:0;--rx:-24px;--ry:13px;--rr:-7deg">Y</span><span style="--i:1;--rx:-8px;--ry:-19px;--rr:5deg">U</span><span style="--i:2;--rx:10px;--ry:19px;--rr:-5deg">U</span><span style="--i:3;--rx:25px;--ry:-13px;--rr:7deg">Z</span><i class="argent-glint38"></i></div><div class="argent-rule38"></div><div class="argent-caption38">PROJECT ARCHIVE</div><div class="argent-ticks38" aria-hidden="true"><span>Y / 01</span><span>STUDIO / 2026</span></div></div>';
+  intro.classList.add('portal-intro','argent-minimal','argent-v38','argent-v39');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML="<div class=\"kinetic39\"><div class=\"kinetic39-grid\"></div><div class=\"kinetic39-ring ring-outer\"></div><div class=\"kinetic39-ring ring-inner\"></div><div class=\"kinetic39-sparks\"><i style=\"--a:0deg;--n:0;--dist:135px\"></i><i style=\"--a:30deg;--n:1;--dist:105px\"></i><i style=\"--a:60deg;--n:2;--dist:135px\"></i><i style=\"--a:90deg;--n:3;--dist:105px\"></i><i style=\"--a:120deg;--n:0;--dist:135px\"></i><i style=\"--a:150deg;--n:1;--dist:105px\"></i><i style=\"--a:180deg;--n:2;--dist:135px\"></i><i style=\"--a:210deg;--n:3;--dist:105px\"></i><i style=\"--a:240deg;--n:0;--dist:135px\"></i><i style=\"--a:270deg;--n:1;--dist:105px\"></i><i style=\"--a:300deg;--n:2;--dist:135px\"></i><i style=\"--a:330deg;--n:3;--dist:105px\"></i></div><div class=\"kinetic39-logo\"><span style=\"--n:0;--x:-54px;--y:36px;--rot:-18deg\">Y</span><span style=\"--n:1;--x:-20px;--y:-44px;--rot:11deg\">U</span><span style=\"--n:2;--x:23px;--y:42px;--rot:-12deg\">U</span><span style=\"--n:3;--x:59px;--y:-35px;--rot:19deg\">Z</span><i class=\"kinetic39-shine\"></i></div><div class=\"kinetic39-rule\"><b></b></div><p>PROJECT ARCHIVE</p><div class=\"kinetic39-foot\"><span>YUUZ / 2026</span><span>DESIGNED TO EXPLORE</span></div></div>";
   let done=false,timer=0;
   function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2380);
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2700);
  }else{intro.remove();unlockStudioMotion()}
 }else unlockStudioMotion();
 })();
