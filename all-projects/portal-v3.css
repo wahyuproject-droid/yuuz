@@ -814,3 +814,26 @@ body.portal-fixed-header>main.wrap{margin:0 auto}
 .profile-frame-crest .df-dragon-head,.profile-frame-crest .df-dragon-body,.profile-frame-crest .b33-jaw,.profile-frame-crest .b33-whiskers{animation:none;transform-box:view-box}
 .profile-frame-crest .df-eye{animation:b33-eye 3.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.profile-frame-crest .df-eye{animation:none!important}}
+
+/* V35: orbiting dragon with a continuous tapering body and new silver logo reveal. */
+.profile-frame.dragon-eclipse-frame{position:relative;padding:0 23px;overflow:visible;container-type:normal;margin:0 0 12px}
+.profile-frame.dragon-eclipse-frame>.profile-frame-crest{aspect-ratio:420/66;min-height:46px;max-height:80px;overflow:visible;margin-bottom:0}
+.profile-frame-crest svg{height:100%;width:100%;overflow:hidden}
+.profile-frame-crest .b33-mist{opacity:.46}
+.profile-frame-crest .b33-base-trim,.profile-frame-crest .df-embers{opacity:.68}
+.profile-frame.dragon-eclipse-frame>.profile-frame-base{aspect-ratio:420/74;margin-top:0;max-height:86px}
+.profile-frame-core{position:relative;z-index:2}
+.profile-frame-rail{opacity:.47;width:9px}
+.orbit-dragon{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #0009)}
+.orbit-head .df-dragon-head,.orbit-head .b33-jaw,.orbit-head .b33-whiskers{animation:none}
+.orbit-head .df-eye{animation:b33-eye 3.2s ease-in-out infinite}
+.intro.argent-intro{display:grid;position:fixed;inset:0;place-items:center;overflow:hidden;isolation:isolate;background:#080808;z-index:1000;pointer-events:auto;animation:none!important}
+.intro.argent-intro:before{display:none}
+.argent-canvas{position:absolute;inset:0;width:100%;height:100%;display:none}
+.argent-ready .argent-canvas{display:block}
+.argent-fallback{font:900 clamp(56px,21vw,150px)/1 Arial,sans-serif;letter-spacing:-.07em;color:#d8d8d8}
+.argent-ready .argent-fallback{display:none}
+.intro.argent-intro.is-leaving{animation:argent-exit .42s cubic-bezier(.4,0,.2,1) both!important;pointer-events:none}
+@keyframes argent-exit{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.025)}}
+@media(max-width:650px){.profile-frame.dragon-eclipse-frame{padding-inline:19px;margin-inline:0}.profile-frame.dragon-eclipse-frame>.profile-frame-crest{min-height:44px;max-height:64px}.profile-frame.dragon-eclipse-frame>.profile-frame-base{max-height:65px}}
+@media(prefers-reduced-motion:reduce){.intro.argent-intro{display:none!important}.orbit-head .df-eye{animation:none!important}}
