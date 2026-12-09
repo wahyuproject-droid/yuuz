@@ -48,6 +48,20 @@ for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()
 ghSquares.append(ghFrag);
 const homeAbout=document.createElement('section');homeAbout.className='obs-about-section';homeAbout.id='about-me';
 homeAbout.innerHTML='<div class="satin-heading"><h2>About me<span>.</span></h2><span>Developer / Indonesia</span></div><article class="obs-about-card satin-about-card"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><div><h3>YuuZ</h3><p>Independent developer</p></div></div><div class="obs-about-copy"><p>Halo, aku YuuZ. Aku mengembangkan aplikasi Android, website, dan karya digital dengan fokus pada pengalaman pengguna yang sederhana dan nyaman.</p><div class="obs-about-tags"><span>Android</span><span>Web development</span></div><a class="button obs-secondary" href="/dev" data-route="dev">Selengkapnya <span aria-hidden="true">↗</span></a></div></article>';
+// Share the original Dev avatar decoration with About Me; isolate SVG IDs per instance.
+const homeAvatar=profile.querySelector('.avatar-decor').cloneNode(true);
+homeAvatar.classList.add('home-avatar-decor');
+const avatarIds=new Map();
+homeAvatar.querySelectorAll('[id]').forEach(el=>{const old=el.id;const unique='about-'+old;avatarIds.set(old,unique);el.id=unique});
+homeAvatar.querySelectorAll('*').forEach(el=>{
+ for(const attr of [...el.attributes]){
+  let value=attr.value;
+  for(const [old,unique] of avatarIds){value=value.replaceAll('url(#'+old+')','url(#'+unique+')');if(value==='#'+old)value='#'+unique}
+  if(value!==attr.value)el.setAttribute(attr.name,value);
+ }
+});
+const homePhoto=homeAvatar.querySelector('img');homePhoto.loading='lazy';homePhoto.decoding='async';
+homeAbout.querySelector('.obs-about-identity > img').replaceWith(homeAvatar);
 const groups={home:[main.querySelector('.hero'),homeAbout],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
@@ -102,7 +116,7 @@ document.addEventListener('pointerdown',e=>{
  target.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),500)
 },{passive:true});
 // Pause repeating ornament / hero animation when its section is outside the viewport.
-const satinLoops=[...document.querySelectorAll('.satin-hero,.dev-profile .avatar-decor,.skeleton-frame49')];
+const satinLoops=[...document.querySelectorAll('.satin-hero,.dev-profile .avatar-decor,.home-avatar-decor,.skeleton-frame49')];
 if(typeof IntersectionObserver==='function'){
  const satinObserver=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('satin-visible',e.isIntersecting)},{threshold:0.05});
  satinLoops.forEach(el=>satinObserver.observe(el));
