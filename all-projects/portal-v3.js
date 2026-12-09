@@ -135,13 +135,24 @@ const ghFrag=document.createDocumentFragment();
 let ghLastMonth=-1,ghLastLabel=-4;
 for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()+i);const pos=i+ghOffset,col=Math.floor(pos/7)+1,row=pos%7+1;const square=document.createElement('span');square.className='gh-square';square.dataset.level=String(1+((i*17+Math.floor(i/7)*3+Math.floor(i/23))%4));square.style.gridColumn=String(col);square.style.gridRow=String(row);square.style.setProperty('--gh-delay',Math.min(col*13,700)+'ms');square.title=ghDateFmt.format(day)+' — ilustrasi';ghFrag.append(square);if(day.getMonth()!==ghLastMonth){ghLastMonth=day.getMonth();if(col-ghLastLabel>=4){const label=document.createElement('span');label.textContent=ghMonthFmt.format(day);label.style.gridColumn=String(col);ghMonths.append(label);ghLastLabel=col}}}
 ghSquares.append(ghFrag);
-const groups={home:[main.querySelector('.hero'),byId('showcase'),main.querySelector('.stats')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
+const obsFeatured=document.createElement('section');obsFeatured.className='obs-featured';
+obsFeatured.innerHTML='<div class="obs-section-head"><div><div class="obs-kicker">01 / SELECTED WORKS</div><h2>Explore the collection.</h2></div><a href="/apk" data-route="downloads">All apps <span aria-hidden="true">↗</span></a></div><div class="obs-featured-grid"></div>';
+const obsList=byId('obs-app-list'),obsGrid=obsFeatured.querySelector('.obs-featured-grid');
+const obsApps=[...byId('downloadlist').querySelectorAll('.catalog-card')];
+for(const [i,card] of obsApps.entries()){
+ const link=document.createElement('a');link.className='obs-app-mini';link.href='/apk';link.dataset.route='downloads';link.style.setProperty('--obs-index',String(i));
+ const projectIcon=card.querySelector('.projectlogo')?.cloneNode(true);if(projectIcon)link.append(projectIcon);
+ const copy=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=card.querySelector('h3')?.textContent||'YuuZ';sub.textContent=card.querySelector('.catalog-category')?.textContent||'Android';copy.append(title,sub);link.append(copy);
+ const arrow=document.createElement('span');arrow.className='obs-mini-arrow';arrow.textContent='↗';link.append(arrow);obsList.append(link);
+ const clone=card.cloneNode(true);clone.classList.add('obs-work-card');obsGrid.append(clone)
+}
+const groups={home:[main.querySelector('.hero'),main.querySelector('.stats'),obsFeatured,byId('showcase')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 // Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
-const entranceSelector='.hero-copy,.showcase,.destination-card,.studio-stats,.catalog-card,.sectionhead,.dev-page-title,.profile-frame-core,.github-activity,.marquee-section,.location-section,#creators';
+const entranceSelector='.hero-copy,.obs-window,.obs-strip,.obs-section-head,.catalog-card,.sectionhead,.dev-page-title,.profile-frame-core,.github-activity,.marquee-section,.location-section,#creators';
 let entranceObserver=null,motionUnlocked=false;
 function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
@@ -151,12 +162,12 @@ function observeMotion(pane){
  if(typeof IntersectionObserver==='function'){
   entranceObserver=new IntersectionObserver(entries=>{
    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*42+'ms');el.classList.add('studio-revealed','studio-in-view39');entranceObserver.unobserve(el)})
+   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*65+'ms');el.classList.add('studio-revealed','studio-in-view39');entranceObserver.unobserve(el)})
   },{threshold:.10,rootMargin:'0px 0px -8px 0px'});
   items.forEach(el=>entranceObserver.observe(el));
  }else items.forEach(el=>el.classList.add('studio-revealed','studio-in-view39'));
 }
-function unlockStudioMotion(){motionUnlocked=true;motionIntroReady=true;observeMotion(views[active]);updateMotion();document.body.classList.add('studio-motion-ready39')}
+function unlockStudioMotion(){motionUnlocked=true;motionIntroReady=true;observeMotion(views[active]);updateMotion();document.body.classList.add('obs-ready')}
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
@@ -176,9 +187,8 @@ if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.ma
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators'].includes(hash)?hash:null)});
 syncHeaderSpace();window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);
-const quick=document.createElement('div');quick.className='home-destinations';quick.innerHTML=[['downloads','/apk','Android apps','03 aplikasi · download & rilis'],['projects','/website','Website','05 situs & portal resmi']].map(([key,url,title,sub])=>'<a class="destination-card" href="'+url+'" data-route="'+key+'"><span class="destination-icon">'+icon(key)+'</span><span class="destination-text"><small class="destination-kicker">'+(key==='downloads'?'DOWNLOAD CENTER':'WEB COLLECTION')+'</small><strong>'+title+'</strong><small>'+sub+'</small></span><span class="destination-arrow">'+icon('arrow')+'</span></a>').join('');main.querySelector('.hero').after(quick);
 // One small transform/opacity ripple per actual pointer press; no pointer-move layout work.
-const rippleSelector='.nav a,.button,.hero-secondary,.destination-card,.dev-social,.studio-stat-dev,.iconbutton';
+const rippleSelector='.nav a,.button,.hero-secondary,.destination-card,.dev-social,.studio-stat-dev,.iconbutton,.obs-app-mini,.obs-about';
 document.addEventListener('pointerdown',e=>{
  if(reduced.matches||e.button!==0)return;
  const target=e.target.closest(rippleSelector);if(!target)return;
@@ -191,14 +201,14 @@ document.addEventListener('pointerdown',e=>{
 },{passive:true});
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-argent-v39')==='1';sessionStorage.setItem('yuuz-argent-v39','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-obsidian-v40')==='1';sessionStorage.setItem('yuuz-obsidian-v40','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal','argent-v38','argent-v39');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML="<div class=\"kinetic39\"><div class=\"kinetic39-grid\"></div><div class=\"kinetic39-ring ring-outer\"></div><div class=\"kinetic39-ring ring-inner\"></div><div class=\"kinetic39-sparks\"><i style=\"--a:0deg;--n:0;--dist:135px\"></i><i style=\"--a:30deg;--n:1;--dist:105px\"></i><i style=\"--a:60deg;--n:2;--dist:135px\"></i><i style=\"--a:90deg;--n:3;--dist:105px\"></i><i style=\"--a:120deg;--n:0;--dist:135px\"></i><i style=\"--a:150deg;--n:1;--dist:105px\"></i><i style=\"--a:180deg;--n:2;--dist:135px\"></i><i style=\"--a:210deg;--n:3;--dist:105px\"></i><i style=\"--a:240deg;--n:0;--dist:135px\"></i><i style=\"--a:270deg;--n:1;--dist:105px\"></i><i style=\"--a:300deg;--n:2;--dist:135px\"></i><i style=\"--a:330deg;--n:3;--dist:105px\"></i></div><div class=\"kinetic39-logo\"><span style=\"--n:0;--x:-54px;--y:36px;--rot:-18deg\">Y</span><span style=\"--n:1;--x:-20px;--y:-44px;--rot:11deg\">U</span><span style=\"--n:2;--x:23px;--y:42px;--rot:-12deg\">U</span><span style=\"--n:3;--x:59px;--y:-35px;--rot:19deg\">Z</span><i class=\"kinetic39-shine\"></i></div><div class=\"kinetic39-rule\"><b></b></div><p>PROJECT ARCHIVE</p><div class=\"kinetic39-foot\"><span>YUUZ / 2026</span><span>DESIGNED TO EXPLORE</span></div></div>";
+  intro.classList.add('portal-intro','argent-minimal','obs-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML="<div class=\"obs-intro-stage\"><div class=\"obs-intro-rule\"><i></i></div><div class=\"obs-intro-logo\"><div class=\"obs-letter-mask\"><span style=\"--n:0;--dx:-32px;--dy:66px;--rot:-10deg\">Y</span></div><div class=\"obs-letter-mask\"><span style=\"--n:1;--dx:-12px;--dy:-66px;--rot:7deg\">U</span></div><div class=\"obs-letter-mask\"><span style=\"--n:2;--dx:12px;--dy:66px;--rot:-7deg\">U</span></div><div class=\"obs-letter-mask\"><span style=\"--n:3;--dx:32px;--dy:-66px;--rot:10deg\">Z</span></div></div><div class=\"obs-intro-caption\">INDEPENDENT / PROJECT ARCHIVE</div><div class=\"obs-intro-progress\"><i></i></div><span class=\"obs-intro-edition\">YUUZ® <span>2026</span></span></div>";
   let done=false,timer=0;
   function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2700);
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2150);
  }else{intro.remove();unlockStudioMotion()}
 }else unlockStudioMotion();
 })();
