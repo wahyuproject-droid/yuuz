@@ -36,26 +36,15 @@ const ghFrag=document.createDocumentFragment();
 let ghLastMonth=-1,ghLastLabel=-4;
 for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()+i);const pos=i+ghOffset,col=Math.floor(pos/7)+1,row=pos%7+1;const square=document.createElement('span');square.className='gh-square';square.dataset.level=String(1+((i*17+Math.floor(i/7)*3+Math.floor(i/23))%4));square.style.gridColumn=String(col);square.style.gridRow=String(row);square.style.setProperty('--gh-delay',Math.min(col*13,700)+'ms');square.title=ghDateFmt.format(day)+' — ilustrasi';ghFrag.append(square);if(day.getMonth()!==ghLastMonth){ghLastMonth=day.getMonth();if(col-ghLastLabel>=4){const label=document.createElement('span');label.textContent=ghMonthFmt.format(day);label.style.gridColumn=String(col);ghMonths.append(label);ghLastLabel=col}}}
 ghSquares.append(ghFrag);
-const obsFeatured=document.createElement('section');obsFeatured.className='obs-featured';
-obsFeatured.innerHTML='<div class="obs-section-head"><div><div class="obs-kicker">01 / SELECTED WORKS</div><h2>Explore the collection.</h2></div><a href="/apk" data-route="downloads">All apps <span aria-hidden="true">↗</span></a></div><div class="obs-featured-grid"></div>';
-const obsList=byId('obs-app-list'),obsGrid=obsFeatured.querySelector('.obs-featured-grid');
-const obsApps=[...byId('downloadlist').querySelectorAll('.catalog-card')];
-for(const [i,card] of obsApps.entries()){
- const link=document.createElement('a');link.className='obs-app-mini';link.href='/apk';link.dataset.route='downloads';link.style.setProperty('--obs-index',String(i));
- const projectIcon=card.querySelector('.projectlogo')?.cloneNode(true);if(projectIcon)link.append(projectIcon);
- const copy=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');title.textContent=card.querySelector('h3')?.textContent||'YuuZ';sub.textContent=card.querySelector('.catalog-category')?.textContent||'Android';copy.append(title,sub);link.append(copy);
- const arrow=document.createElement('span');arrow.className='obs-mini-arrow';arrow.textContent='↗';link.append(arrow);obsList.append(link);
- const clone=card.cloneNode(true);clone.classList.add('obs-work-card');obsGrid.append(clone)
-}
 const homeAbout=document.createElement('section');homeAbout.className='obs-about-section';homeAbout.id='about-me';
-homeAbout.innerHTML='<div class="obs-section-head"><div><div class="obs-kicker">02 / ABOUT ME</div><h2>About me.</h2></div></div><article class="obs-about-card"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><div><h3>YuuZ<span>.</span></h3><p>Independent developer</p></div></div><div class="obs-about-copy"><p>Halo, aku YuuZ. Aku mengembangkan aplikasi Android, website, dan berbagai karya digital, dengan fokus pada pengalaman pengguna yang sederhana dan nyaman.</p><div class="obs-about-tags"><span>Android</span><span>Web development</span><span>Digital projects</span></div><a class="button obs-secondary" href="/dev" data-route="dev">Lihat profil developer <span aria-hidden="true">↗</span></a></div></article>';
-const groups={home:[main.querySelector('.hero'),main.querySelector('.stats'),obsFeatured,homeAbout,byId('showcase')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
+homeAbout.innerHTML='<div class="obs-section-head"><div><div class="obs-kicker">01 / ABOUT ME</div><h2>About me.</h2></div></div><article class="obs-about-card"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><div><h3>YuuZ<span>.</span></h3><p>Independent developer</p></div></div><div class="obs-about-copy"><p>Halo, aku YuuZ. Aku mengembangkan aplikasi Android, website, dan berbagai karya digital, dengan fokus pada pengalaman pengguna yang sederhana dan nyaman.</p><div class="obs-about-tags"><span>Android</span><span>Web development</span><span>Digital projects</span></div><a class="button obs-secondary" href="/dev" data-route="dev">Lihat profil developer <span aria-hidden="true">↗</span></a></div></article>';
+const groups={home:[main.querySelector('.hero'),homeAbout],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 // Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
-const entranceSelector='.hero-copy,.obs-section-head,.sectionhead,.dev-page-title';
+const entranceSelector='.hero-copy,.obs-home-signature,.obs-section-head,.sectionhead,.dev-page-title';
 let entranceObserver=null,motionUnlocked=false;
 function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
