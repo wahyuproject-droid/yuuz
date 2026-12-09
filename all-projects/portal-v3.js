@@ -95,9 +95,9 @@ function drawDragon(t){const g=orbitGeometry;if(!g)return;
  const p=body[count],q=body[count-3];tailFlame.setAttribute('d','M'+xy(q)+' Q'+xy({x:p.x+p.ty*7,y:p.y-p.tx*7})+' '+xy({x:p.x-p.tx*10,y:p.y-p.ty*10})+' Q'+xy({x:p.x-p.ty*4,y:p.y+p.tx*4})+' '+xy(q)+'Z');
  sparks.forEach((el,i)=>{const b=body[Math.min(count,Math.floor((i+1)*count/(sparks.length+1)))],phase=(t*.75+i*.27)%1,offset=6+phase*13;el.setAttribute('cx',num(b.x+b.ty*offset));el.setAttribute('cy',num(b.y-b.tx*offset));el.setAttribute('opacity',num(Math.sin(phase*Math.PI)*.55))})
 }
-let animationClock=0,previousOrbitTime=0;
-function paintMotion(now){motionRAF=0;if(!motionVisible||document.hidden||motionPref.matches)return;motionRAF=requestAnimationFrame(paintMotion);if(now-lastPaint<14)return;lastPaint=now;if(!orbitGeometry)sizeOrbit();if(previousOrbitTime)animationClock+=Math.min(.05,(now-previousOrbitTime)/1000);previousOrbitTime=now;drawDragon(animationClock)}
-function updateMotion(){if(motionVisible&&!document.hidden&&!motionPref.matches){if(!motionRAF){previousOrbitTime=0;sizeOrbit();motionRAF=requestAnimationFrame(paintMotion)}}else{if(motionRAF)cancelAnimationFrame(motionRAF);motionRAF=0;if(motionPref.matches){sizeOrbit();drawDragon(0)}}}
+let animationClock=0,previousOrbitTime=0,motionIntroReady=false;
+function paintMotion(now){motionRAF=0;if(!motionIntroReady||!motionVisible||document.hidden||motionPref.matches)return;motionRAF=requestAnimationFrame(paintMotion);if(now-lastPaint<14)return;lastPaint=now;if(!orbitGeometry)sizeOrbit();if(previousOrbitTime)animationClock+=Math.min(.05,(now-previousOrbitTime)/1000);previousOrbitTime=now;drawDragon(animationClock)}
+function updateMotion(){if(motionIntroReady&&motionVisible&&!document.hidden&&!motionPref.matches){if(!motionRAF){previousOrbitTime=0;sizeOrbit();motionRAF=requestAnimationFrame(paintMotion)}}else{if(motionRAF)cancelAnimationFrame(motionRAF);motionRAF=0;if(motionPref.matches){sizeOrbit();drawDragon(0)}}}
 if(typeof ResizeObserver==='function')new ResizeObserver(sizeOrbit).observe(frame);
 if(typeof IntersectionObserver==='function')new IntersectionObserver(e=>{motionVisible=e[0].isIntersecting;updateMotion()},{threshold:0}).observe(frame);else{motionVisible=true;updateMotion()}
 document.addEventListener('visibilitychange',updateMotion);if(motionPref.addEventListener)motionPref.addEventListener('change',updateMotion);
@@ -140,17 +140,29 @@ if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
-// Animate visible sections independently; never hide content while waiting for an observer.
-if(typeof IntersectionObserver==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const revealObserver=new IntersectionObserver(entries=>{for(const item of entries){if(item.isIntersecting){item.target.classList.add('yuuz-in-view');revealObserver.unobserve(item.target)}}},{threshold:.12});
- for(const el of main.querySelectorAll('.catalog-card,.destination-card,.showcase,.github-activity,.marquee-section,.location-section,#creators,.dev-social,.stats')){el.classList.add('yuuz-motion-item');revealObserver.observe(el)}
+// Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
+const entranceSelector='.hero-copy,.showcase,.destination-card,.studio-stats,.catalog-card,.sectionhead,.dev-page-title,.profile-frame-core,.github-activity,.marquee-section,.location-section,#creators';
+let entranceObserver=null,motionUnlocked=false;
+function observeMotion(pane){
+ if(!pane||!motionUnlocked||reduced.matches)return;
+ const items=[...pane.querySelectorAll(entranceSelector)];
+ if(entranceObserver)entranceObserver.disconnect();
+ items.forEach(el=>el.classList.remove('studio-revealed'));
+ if(typeof IntersectionObserver==='function'){
+  entranceObserver=new IntersectionObserver(entries=>{
+   const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*42+'ms');el.classList.add('studio-revealed');entranceObserver.unobserve(el)})
+  },{threshold:.10,rootMargin:'0px 0px -8px 0px'});
+  items.forEach(el=>entranceObserver.observe(el));
+ }else items.forEach(el=>el.classList.add('studio-revealed'));
 }
+function unlockStudioMotion(){motionUnlocked=true;motionIntroReady=true;observeMotion(views[active]);updateMotion()}
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
 function show(key,anchor,focus){if(!Object.hasOwn(views,key))key='home';const changed=active!==key;
 if(changed){clearTimeout(entranceTimer);for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('route-arriving','is-entering')}active=key;const next=views[key];if(!reduced.matches){next.classList.add('route-arriving');entranceTimer=setTimeout(()=>next.classList.remove('route-arriving'),220)}}const pane=views[key];
-if(changed){if(key==='dev')playProfileFX();else stopProfileFX()}
+if(changed){if(key==='dev')playProfileFX();else stopProfileFX();observeMotion(pane)}
 nav.style.setProperty('--nav-index',String(routes.findIndex(r=>r[0]===key)));nav.querySelectorAll('[data-route]').forEach(a=>{const selected=a.dataset.route===key;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=key==='home'?'YuuZ — Project Archive':(routes.find(r=>r[0]===key)[2]+' — YuuZ');
 if(focus&&changed)pane.focus({preventScroll:true});
@@ -159,26 +171,34 @@ if(anchor)requestAnimationFrame(()=>byId(anchor)?.scrollIntoView({behavior:reduc
 function fromURL(focus){const route=resolve();transitionTo(route.key,route.anchor,focus)}
 // Route changes are immediate; a single compositor-friendly fade decorates the new view.
 function transitionTo(key,anchor,focus){show(key,anchor,focus)}
-if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(entranceTimer);for(const pane of Object.values(views))pane.classList.remove('route-arriving')}});
+if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(entranceTimer);entranceObserver?.disconnect();for(const pane of Object.values(views)){pane.classList.remove('route-arriving');pane.querySelectorAll('.studio-revealed').forEach(el=>el.classList.remove('studio-revealed'))}}else observeMotion(views[active])});
 
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators'].includes(hash)?hash:null)});
 syncHeaderSpace();window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);
 const quick=document.createElement('div');quick.className='home-destinations';quick.innerHTML=[['downloads','/apk','Android apps','03 aplikasi · download & rilis'],['projects','/website','Website','05 situs & portal resmi']].map(([key,url,title,sub])=>'<a class="destination-card" href="'+url+'" data-route="'+key+'"><span class="destination-icon">'+icon(key)+'</span><span class="destination-text"><small class="destination-kicker">'+(key==='downloads'?'DOWNLOAD CENTER':'WEB COLLECTION')+'</small><strong>'+title+'</strong><small>'+sub+'</small></span><span class="destination-arrow">'+icon('arrow')+'</span></a>').join('');main.querySelector('.hero').after(quick);
-// Pointer-follow lighting is decorative and disabled on touch/reduced motion.
-const canGlow=matchMedia('(hover:hover) and (pointer:fine)');
-function glow(e){if(reduced.matches||!canGlow.matches)return;const card=e.target.closest('.catalog-card,.destination-card,.dev-social');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--glow-x',(e.clientX-r.left)+'px');card.style.setProperty('--glow-y',(e.clientY-r.top)+'px')}
-// V37: hover feedback uses CSS only, without per-pointer layout reads.
+// One small transform/opacity ripple per actual pointer press; no pointer-move layout work.
+const rippleSelector='.nav a,.button,.hero-secondary,.destination-card,.dev-social,.studio-stat-dev,.iconbutton';
+document.addEventListener('pointerdown',e=>{
+ if(reduced.matches||e.button!==0)return;
+ const target=e.target.closest(rippleSelector);if(!target)return;
+ const rect=target.getBoundingClientRect();if(rect.width<8||rect.height<8)return;
+ target.querySelector('.studio-press-flash')?.remove();
+ const ink=document.createElement('i');ink.className='studio-press-flash';ink.setAttribute('aria-hidden','true');
+ const size=Math.min(300,Math.max(rect.width,rect.height)*1.8);
+ ink.style.setProperty('--press-size',size+'px');ink.style.setProperty('--press-x',(e.clientX-rect.left)+'px');ink.style.setProperty('--press-y',(e.clientY-rect.top)+'px');
+ target.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),500)
+},{passive:true});
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-argent-v37')==='1';sessionStorage.setItem('yuuz-argent-v37','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-argent-v38')==='1';sessionStorage.setItem('yuuz-argent-v38','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML='<div class="argent-minimal-stage"><div class="argent-orbit argent-orbit-a"></div><div class="argent-orbit argent-orbit-b"></div><div class="argent-brand" aria-hidden="true"><span style="--i:0">Y</span><span style="--i:1">U</span><span style="--i:2">U</span><span style="--i:3">Z</span></div><div class="argent-minimal-line"></div><div class="argent-minimal-caption">PROJECT ARCHIVE</div></div>';
+  intro.classList.add('portal-intro','argent-minimal','argent-v38');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML='<div class="argent-stage38"><div class="argent-crosshair38"></div><div class="argent-silverring38"></div><div class="argent-silverring38 ring-two"></div><div class="argent-metal38"><span style="--i:0;--rx:-24px;--ry:13px;--rr:-7deg">Y</span><span style="--i:1;--rx:-8px;--ry:-19px;--rr:5deg">U</span><span style="--i:2;--rx:10px;--ry:19px;--rr:-5deg">U</span><span style="--i:3;--rx:25px;--ry:-13px;--rr:7deg">Z</span><i class="argent-glint38"></i></div><div class="argent-rule38"></div><div class="argent-caption38">PROJECT ARCHIVE</div><div class="argent-ticks38" aria-hidden="true"><span>Y / 01</span><span>STUDIO / 2026</span></div></div>';
   let done=false,timer=0;
-  function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>intro.remove(),240)}
+  function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2050);
- }else intro.remove();
-}
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2380);
+ }else{intro.remove();unlockStudioMotion()}
+}else unlockStudioMotion();
 })();
