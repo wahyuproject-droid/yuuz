@@ -78,17 +78,17 @@ function observeMotion(pane){
  if(typeof IntersectionObserver==='function'){
   entranceObserver=new IntersectionObserver(entries=>{
    const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
-   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*65+'ms');el.classList.add('studio-revealed','studio-in-view39');entranceObserver.unobserve(el)})
+   visible.forEach((item,i)=>{const el=item.target;el.style.setProperty('--reveal-delay',Math.min(i,4)*75+'ms');el.classList.add('studio-revealed','studio-in-view39');entranceObserver.unobserve(el)})
   },{threshold:.10,rootMargin:'0px 0px -8px 0px'});
   items.forEach(el=>entranceObserver.observe(el));
  }else items.forEach(el=>el.classList.add('studio-revealed','studio-in-view39'));
 }
 function unlockStudioMotion(){motionUnlocked=true;observeMotion(views[active]);document.body.classList.add('obs-ready','satin-motion-ready');}
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home','about-me':'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0,routeSerial=0,routeTransition=null;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators','about-me'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
 function show(key,anchor,focus){if(!Object.hasOwn(views,key))key='home';const changed=active!==key;
-if(changed){clearTimeout(entranceTimer);for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('route-arriving','is-entering')}active=key;const next=views[key];if(!reduced.matches){next.classList.add('route-arriving');entranceTimer=setTimeout(()=>next.classList.remove('route-arriving'),220)}}const pane=views[key];
+if(changed){clearTimeout(entranceTimer);for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('route-arriving','is-entering')}active=key;const next=views[key];if(!reduced.matches&&!document.documentElement.classList.contains('flow-native')){next.classList.add('route-arriving');entranceTimer=setTimeout(()=>next.classList.remove('route-arriving'),490)}}const pane=views[key];
 if(changed)observeMotion(pane)
 nav.style.setProperty('--nav-index',String(routes.findIndex(r=>r[0]===key)));nav.querySelectorAll('[data-route]').forEach(a=>{const selected=a.dataset.route===key;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 document.title=key==='home'?'YuuZ! — Personal space':(routes.find(r=>r[0]===key)[2]+' — YuuZ!');
@@ -96,15 +96,30 @@ if(focus&&changed)pane.focus({preventScroll:true});
 if(anchor)requestAnimationFrame(()=>byId(anchor)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth'}));else if(changed){window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(()=>{if(active===key&&window.scrollY<Math.ceil(headerShell?.getBoundingClientRect().height||200)+40)window.scrollTo({top:0,left:0,behavior:'instant'})})}
 }
 function fromURL(focus){const route=resolve();transitionTo(route.key,route.anchor,focus)}
-// Route changes are immediate; a single compositor-friendly fade decorates the new view.
-function transitionTo(key,anchor,focus){show(key,anchor,focus)}
-if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(entranceTimer);entranceObserver?.disconnect();for(const pane of Object.values(views)){pane.classList.remove('route-arriving');pane.querySelectorAll('.studio-revealed').forEach(el=>el.classList.remove('studio-revealed'))}}else observeMotion(views[active])});
+// Directional page transition: native snapshot animation where supported, CSS fallback elsewhere.
+function transitionTo(key,anchor,focus){
+ const serial=++routeSerial;
+ if(routeTransition){routeTransition.skipTransition();routeTransition=null;}
+ const root=document.documentElement;
+ root.classList.remove('flow-native');
+ const from=routes.findIndex(r=>r[0]===active),to=routes.findIndex(r=>r[0]===key);
+ root.dataset.flowDirection=to>=from?'forward':'back';
+ if(!active||active===key||anchor||reduced.matches||typeof document.startViewTransition!=='function'||!motionUnlocked){show(key,anchor,focus);return;}
+ root.classList.add('flow-native');
+ try{
+  const vt=document.startViewTransition(()=>{if(serial===routeSerial)show(key,anchor,focus)});
+  routeTransition=vt;
+  vt.finished.catch(()=>{}).finally(()=>{if(serial===routeSerial){root.classList.remove('flow-native');routeTransition=null;}});
+  vt.updateCallbackDone.catch(()=>{if(serial===routeSerial){root.classList.remove('flow-native');show(key,anchor,focus)}});
+ }catch{root.classList.remove('flow-native');show(key,anchor,focus)}
+}
+if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){routeTransition?.skipTransition();clearTimeout(entranceTimer);entranceObserver?.disconnect();for(const pane of Object.values(views)){pane.classList.remove('route-arriving');pane.querySelectorAll('.studio-revealed').forEach(el=>el.classList.remove('studio-revealed'))}}else observeMotion(views[active])});
 
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators','about-me'].includes(hash)?hash:null)});
 syncHeaderSpace();window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);
 // One small transform/opacity ripple per actual pointer press; no pointer-move layout work.
-const rippleSelector='.nav a,.button,.hero-secondary,.iconbutton';
+const rippleSelector='.nav a,.button,.hero-secondary,.iconbutton,.dev-social';
 document.addEventListener('pointerdown',e=>{
  if(reduced.matches||e.button!==0)return;
  const target=e.target.closest(rippleSelector);if(!target)return;
@@ -125,7 +140,7 @@ function satinVisibility(){document.body.classList.toggle('satin-page-hidden',do
 document.addEventListener('visibilitychange',satinVisibility);satinVisibility();
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-noir-v53')==='1';sessionStorage.setItem('yuuz-noir-v53','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-flow-v54')==='1';sessionStorage.setItem('yuuz-flow-v54','1')}catch{}
  if(!seen&&!reduced.matches){
   intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro','noir-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
   intro.innerHTML="<div class=\"noir-intro-stage\"><div class=\"noir-intro-glow\"></div><div class=\"noir-intro-word\"><span style=\"--n:0\">Y</span><span style=\"--n:1\">u</span><span style=\"--n:2\">u</span><span style=\"--n:3\">Z</span><span style=\"--n:4\">!</span></div><div class=\"noir-intro-track\"><i></i></div></div>";
