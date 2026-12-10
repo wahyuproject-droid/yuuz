@@ -46,23 +46,7 @@ const ghFrag=document.createDocumentFragment();
 let ghLastMonth=-1,ghLastLabel=-4;
 for(let i=0;i<365;i++){const day=new Date(ghStart);day.setDate(ghStart.getDate()+i);const pos=i+ghOffset,col=Math.floor(pos/7)+1,row=pos%7+1;const square=document.createElement('span');square.className='gh-square';square.dataset.level=String(1+((i*17+Math.floor(i/7)*3+Math.floor(i/23))%4));square.style.gridColumn=String(col);square.style.gridRow=String(row);square.style.setProperty('--gh-delay',Math.min(col*13,700)+'ms');square.title=ghDateFmt.format(day)+' — ilustrasi';ghFrag.append(square);if(day.getMonth()!==ghLastMonth){ghLastMonth=day.getMonth();if(col-ghLastLabel>=4){const label=document.createElement('span');label.textContent=ghMonthFmt.format(day);label.style.gridColumn=String(col);ghMonths.append(label);ghLastLabel=col}}}
 ghSquares.append(ghFrag);
-const homeAbout=document.createElement('section');homeAbout.className='obs-about-section';homeAbout.id='about-me';
-homeAbout.innerHTML='<article class="obs-about-card satin-about-card home-story55"><div class="obs-about-identity"><img src="/dev-avatar.webp" alt="Foto profil YuuZ" width="144" height="144" loading="lazy" decoding="async"><span class="home-photo-caption55">Indonesia</span></div><div class="obs-about-copy"><h2>About me<span>.</span></h2><p>Aku mengembangkan aplikasi Android, website, dan karya digital. Fokusku adalah membuat pengalaman yang sederhana, nyaman, dan berkarakter.</p><a class="home-profile-link55" href="/dev" data-route="dev">Lihat profil lengkap <span aria-hidden="true">↗</span></a></div></article>';
-// Share the original Dev avatar decoration with About Me; isolate SVG IDs per instance.
-const homeAvatar=profile.querySelector('.avatar-decor').cloneNode(true);
-homeAvatar.classList.add('home-avatar-decor');
-const avatarIds=new Map();
-homeAvatar.querySelectorAll('[id]').forEach(el=>{const old=el.id;const unique='about-'+old;avatarIds.set(old,unique);el.id=unique});
-homeAvatar.querySelectorAll('*').forEach(el=>{
- for(const attr of [...el.attributes]){
-  let value=attr.value;
-  for(const [old,unique] of avatarIds){value=value.replaceAll('url(#'+old+')','url(#'+unique+')');if(value==='#'+old)value='#'+unique}
-  if(value!==attr.value)el.setAttribute(attr.name,value);
- }
-});
-const homePhoto=homeAvatar.querySelector('img');homePhoto.loading='lazy';homePhoto.decoding='async';
-homeAbout.querySelector('.obs-about-identity > img').replaceWith(homeAvatar);
-const groups={home:[main.querySelector('.hero'),homeAbout],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
+const groups={home:[main.querySelector('.hero')],projects:[byId('projects')],downloads:[byId('downloads')],dev:[profile,githubActivity,main.querySelector('.marquee-section'),byId('location'),byId('creators')]};
 if(Object.values(groups).some(items=>items.some(x=>!x)))return;
 const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
@@ -131,7 +115,7 @@ document.addEventListener('pointerdown',e=>{
  target.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),500)
 },{passive:true});
 // Pause repeating ornament / hero animation when its section is outside the viewport.
-const satinLoops=[...document.querySelectorAll('.satin-hero,.dev-profile .avatar-decor,.home-avatar-decor,.skeleton-frame49')];
+const satinLoops=[...document.querySelectorAll('.satin-hero,.dev-profile .avatar-decor,.skeleton-frame49')];
 if(typeof IntersectionObserver==='function'){
  const satinObserver=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('satin-visible',e.isIntersecting)},{threshold:0.05});
  satinLoops.forEach(el=>satinObserver.observe(el));
