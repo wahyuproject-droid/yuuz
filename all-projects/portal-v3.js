@@ -68,7 +68,7 @@ const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 // Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
-const entranceSelector='.hero-copy,.alloy-art,.satin-heading,.obs-about-card,.sectionhead,.catalog-card,.dev-page-title,.dev-card,.github-activity,.marquee-section,.location-section,#creators';
+const entranceSelector='.hero-copy,.satin-heading,.obs-about-card,.sectionhead,.catalog-card,.dev-page-title,.dev-card,.github-activity,.marquee-section,.location-section,#creators';
 let entranceObserver=null,motionUnlocked=false;
 function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
@@ -125,14 +125,14 @@ function satinVisibility(){document.body.classList.toggle('satin-page-hidden',do
 document.addEventListener('visibilitychange',satinVisibility);satinVisibility();
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-alloy-v52')==='1';sessionStorage.setItem('yuuz-alloy-v52','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-noir-v53')==='1';sessionStorage.setItem('yuuz-noir-v53','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro','alloy-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML="<div class=\"alloy-intro-stage\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"alloy-intro-metal\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop stop-color=\"#555\"/><stop offset=\".33\" stop-color=\"#eee\"/><stop offset=\".52\" stop-color=\"#777\"/><stop offset=\".78\" stop-color=\"#d9d9d9\"/><stop offset=\"1\" stop-color=\"#555\"/></linearGradient></defs><g class=\"alloy-intro-mark\"><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" fill=\"url(#alloy-intro-metal)\"/><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" transform=\"rotate(120 50 50)\" fill=\"url(#alloy-intro-metal)\"/><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" transform=\"rotate(240 50 50)\" fill=\"url(#alloy-intro-metal)\"/></g><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"#bbb\"/></svg><div class=\"alloy-intro-word\"><span style=\"--i:0\">Y</span><span style=\"--i:1\">u</span><span style=\"--i:2\">u</span><span style=\"--i:3\">Z</span><span style=\"--i:4\">!</span></div><div class=\"alloy-intro-track\"><i></i></div></div>";
+  intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro','noir-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML="<div class=\"noir-intro-stage\"><div class=\"noir-intro-glow\"></div><div class=\"noir-intro-word\"><span style=\"--n:0\">Y</span><span style=\"--n:1\">u</span><span style=\"--n:2\">u</span><span style=\"--n:3\">Z</span><span style=\"--n:4\">!</span></div><div class=\"noir-intro-track\"><i></i></div></div>";
   let done=false,timer=0;
   function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2150);
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,1850);
  }else{intro.remove();unlockStudioMotion()}
 }else unlockStudioMotion();
 })();
