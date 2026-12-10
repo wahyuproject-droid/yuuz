@@ -68,7 +68,7 @@ const footer=main.querySelector('.footer'),views={};
 for(const [key] of routes){const pane=document.createElement('div');pane.className='portal-view';pane.dataset.view=key;pane.tabIndex=-1;pane.hidden=true;main.insertBefore(pane,footer);groups[key].forEach(el=>pane.appendChild(el));views[key]=pane}
 nav.innerHTML='<span class="nav-motion-indicator" aria-hidden="true"></span>'+routes.map(([key,url,label])=>'<a href="'+url+'" data-route="'+key+'">'+icon(key)+label+'</a>').join('');
 // Finite, viewport-triggered entrances: no hidden placeholders or permanent animation layers.
-const entranceSelector='.hero-copy,.satin-heading,.obs-about-card,.sectionhead,.catalog-card,.dev-page-title,.dev-card,.github-activity,.marquee-section,.location-section,#creators';
+const entranceSelector='.hero-copy,.alloy-art,.satin-heading,.obs-about-card,.sectionhead,.catalog-card,.dev-page-title,.dev-card,.github-activity,.marquee-section,.location-section,#creators';
 let entranceObserver=null,motionUnlocked=false;
 function observeMotion(pane){
  if(!pane||!motionUnlocked||reduced.matches)return;
@@ -84,14 +84,14 @@ function observeMotion(pane){
  }else items.forEach(el=>el.classList.add('studio-revealed','studio-in-view39'));
 }
 function unlockStudioMotion(){motionUnlocked=true;observeMotion(views[active]);document.body.classList.add('obs-ready','satin-motion-ready');}
-const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
+const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home','about-me':'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0;
-function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
+function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators','about-me'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
 function show(key,anchor,focus){if(!Object.hasOwn(views,key))key='home';const changed=active!==key;
 if(changed){clearTimeout(entranceTimer);for(const [id,pane] of Object.entries(views)){pane.hidden=id!==key;pane.classList.remove('route-arriving','is-entering')}active=key;const next=views[key];if(!reduced.matches){next.classList.add('route-arriving');entranceTimer=setTimeout(()=>next.classList.remove('route-arriving'),220)}}const pane=views[key];
 if(changed)observeMotion(pane)
 nav.style.setProperty('--nav-index',String(routes.findIndex(r=>r[0]===key)));nav.querySelectorAll('[data-route]').forEach(a=>{const selected=a.dataset.route===key;a.classList.toggle('active',selected);if(selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-document.title=key==='home'?'YuuZ — Project Archive':(routes.find(r=>r[0]===key)[2]+' — YuuZ');
+document.title=key==='home'?'YuuZ! — Personal space':(routes.find(r=>r[0]===key)[2]+' — YuuZ!');
 if(focus&&changed)pane.focus({preventScroll:true});
 if(anchor)requestAnimationFrame(()=>byId(anchor)?.scrollIntoView({behavior:reduced.matches?'auto':'smooth'}));else if(changed){window.scrollTo({top:0,left:0,behavior:'instant'});requestAnimationFrame(()=>{if(active===key&&window.scrollY<Math.ceil(headerShell?.getBoundingClientRect().height||200)+40)window.scrollTo({top:0,left:0,behavior:'instant'})})}
 }
@@ -101,7 +101,7 @@ function transitionTo(key,anchor,focus){show(key,anchor,focus)}
 if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){clearTimeout(entranceTimer);entranceObserver?.disconnect();for(const pane of Object.values(views)){pane.classList.remove('route-arriving');pane.querySelectorAll('.studio-revealed').forEach(el=>el.classList.remove('studio-revealed'))}}else observeMotion(views[active])});
 
 function go(key,anchor){const url=routes.find(r=>r[0]===key)?.[1];if(!url)return;const target=url+(anchor?'#'+anchor:'');if(location.pathname+location.hash!==target)history.pushState({key},'',target);transitionTo(key,anchor,true)}
-document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators'].includes(hash)?hash:null)});
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target||a.hasAttribute('download'))return;const raw=a.getAttribute('href')||'';const hash=raw.startsWith('#')?raw.slice(1):'';const key=a.dataset.route||(Object.hasOwn(legacy,hash)?legacy[hash]:null)||routes.find(r=>r[1]===raw)?.[0];if(!key)return;e.preventDefault();go(key,['location','creators','about-me'].includes(hash)?hash:null)});
 syncHeaderSpace();window.addEventListener('popstate',()=>fromURL(true));window.addEventListener('hashchange',()=>fromURL(false));fromURL(false);
 // One small transform/opacity ripple per actual pointer press; no pointer-move layout work.
 const rippleSelector='.nav a,.button,.hero-secondary,.iconbutton';
@@ -125,14 +125,14 @@ function satinVisibility(){document.body.classList.toggle('satin-page-hidden',do
 document.addEventListener('visibilitychange',satinVisibility);satinVisibility();
 const intro=document.querySelector('.intro');
 if(intro){
- let seen=false;try{seen=sessionStorage.getItem('yuuz-satin-v51')==='1';sessionStorage.setItem('yuuz-satin-v51','1')}catch{}
+ let seen=false;try{seen=sessionStorage.getItem('yuuz-alloy-v52')==='1';sessionStorage.setItem('yuuz-alloy-v52','1')}catch{}
  if(!seen&&!reduced.matches){
-  intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
-  intro.innerHTML="<div class=\"satin-intro-stage\"><div class=\"satin-intro-name\"><span style=\"--n:0\">Y</span><span style=\"--n:1\">u</span><span style=\"--n:2\">u</span><span style=\"--n:3\">Z</span><span class=\"satin-intro-dot\" style=\"--n:4\">!</span></div><div class=\"satin-intro-line\"><i></i></div></div>";
+  intro.classList.add('portal-intro','argent-minimal','obs-intro','satin-intro','alloy-intro');intro.removeAttribute('aria-hidden');intro.setAttribute('aria-label','YUUZ');
+  intro.innerHTML="<div class=\"alloy-intro-stage\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><defs><linearGradient id=\"alloy-intro-metal\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop stop-color=\"#555\"/><stop offset=\".33\" stop-color=\"#eee\"/><stop offset=\".52\" stop-color=\"#777\"/><stop offset=\".78\" stop-color=\"#d9d9d9\"/><stop offset=\"1\" stop-color=\"#555\"/></linearGradient></defs><g class=\"alloy-intro-mark\"><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" fill=\"url(#alloy-intro-metal)\"/><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" transform=\"rotate(120 50 50)\" fill=\"url(#alloy-intro-metal)\"/><path d=\"M50 50C33 39 13 21 24 12C43 9 66 33 50 50Z\" transform=\"rotate(240 50 50)\" fill=\"url(#alloy-intro-metal)\"/></g><circle cx=\"50\" cy=\"50\" r=\"7\" fill=\"#bbb\"/></svg><div class=\"alloy-intro-word\"><span style=\"--i:0\">Y</span><span style=\"--i:1\">u</span><span style=\"--i:2\">u</span><span style=\"--i:3\">Z</span><span style=\"--i:4\">!</span></div><div class=\"alloy-intro-track\"><i></i></div></div>";
   let done=false,timer=0;
   function finish(){if(done)return;done=true;clearTimeout(timer);reduced.removeEventListener?.('change',reduceIntro);intro.classList.add('is-leaving');setTimeout(()=>{intro.remove();unlockStudioMotion()},260)}
   function reduceIntro(e){if(e.matches)finish()}
-  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,1800);
+  reduced.addEventListener?.('change',reduceIntro);timer=setTimeout(finish,2150);
  }else{intro.remove();unlockStudioMotion()}
 }else unlockStudioMotion();
 })();
