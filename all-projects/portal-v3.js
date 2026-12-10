@@ -67,7 +67,7 @@ function observeMotion(pane){
   items.forEach(el=>entranceObserver.observe(el));
  }else items.forEach(el=>el.classList.add('studio-revealed','studio-in-view39'));
 }
-function unlockStudioMotion(){motionUnlocked=true;observeMotion(views[active]);document.body.classList.add('obs-ready','satin-motion-ready');immersive58?.start();}
+function unlockStudioMotion(){motionUnlocked=true;observeMotion(views[active]);document.body.classList.add('obs-ready','satin-motion-ready');try{window.createSilk59?.(main.querySelector('.silk-home59'))}catch(err){console.warn('Silk scene unavailable',err)}}
 const legacy={home:'home',projects:'projects',website:'projects',websites:'projects',apk:'downloads',downloads:'downloads',dev:'dev',location:'dev',creators:'dev',support:'dev',showcase:'home','about-me':'home'};const aliases={'/projects':'projects','/downloads':'downloads','/creators':'dev','/support':'dev','/websites':'projects'};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let active=null,entranceTimer=0,routeSerial=0,routeTransition=null;
 function resolve(){const hash=location.hash.slice(1);if(Object.hasOwn(legacy,hash))return {key:legacy[hash],anchor:['location','creators','about-me'].includes(hash)?hash:null};const path=location.pathname.length>1&&location.pathname.endsWith('/')?location.pathname.slice(0,-1):location.pathname;return {key:routes.find(r=>r[1]===path)?.[0]||aliases[path]||'home',anchor:path==='/creators'?'creators':null}}
@@ -104,89 +104,13 @@ document.addEventListener('pointerdown',e=>{
  target.append(ink);ink.addEventListener('animationend',()=>ink.remove(),{once:true});setTimeout(()=>ink.remove(),500)
 },{passive:true});
 // Pause repeating ornament / hero animation when its section is outside the viewport.
-const satinLoops=[...document.querySelectorAll('.immersive-home58,.dev-profile .avatar-decor,.skeleton-frame49')];
+const satinLoops=[...document.querySelectorAll('.silk-home59,.dev-profile .avatar-decor,.skeleton-frame49')];
 if(typeof IntersectionObserver==='function'){
  const satinObserver=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('satin-visible',e.isIntersecting)},{threshold:0.05});
  satinLoops.forEach(el=>satinObserver.observe(el));
 }else satinLoops.forEach(el=>el.classList.add('satin-visible'));
 function satinVisibility(){document.body.classList.toggle('satin-page-hidden',document.hidden)}
 document.addEventListener('visibilitychange',satinVisibility);satinVisibility();
-/* Original silver particle landscape — perspective projection with damped, touch-responsive displacement. */
-function createImmersive58(hero,reduce){
- const canvas=hero.querySelector('.immersive-canvas58');
- if(!canvas)return null;
- let ctx;try{ctx=canvas.getContext('2d',{alpha:true})}catch{return null}if(!ctx)return null;
- let w=1,h=1,dpr=1,cols=1,rows=1,points=[],frame=0,running=false,visible=false,ready=false,last=0,t=0;
- let px=.5,py=.72,force=0,tx=.5,ty=.72,target=0;
- const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- function resize(){
-  const rect=canvas.getBoundingClientRect();
-  if(rect.width<2||rect.height<2)return;
-  w=rect.width;h=rect.height;dpr=Math.min(window.devicePixelRatio||1,1.65);
-  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  cols=w<650?69:115;rows=w<650?43:65;
-  points=Array.from({length:cols*rows},(_,i)=>({x:(i%cols)/(cols-1)*2-1,z:Math.floor(i/cols)/(rows-1),lift:0,v:0}));
-  draw(t,1/60,true);
-  canvas.classList.add('immersive-drawn58');
- }
- function draw(time,dt,still=false){
-  ctx.clearRect(0,0,w,h);
-  const speed=Math.min(1,dt*5.8);px+=(tx-px)*speed;py+=(ty-py)*speed;force+=(target-force)*speed;
-  const mobile=w<650,center=w*.5,horizon=h*.34,spread=w*(mobile?.76:.69);
-  // Batch each luminance group instead of changing canvas state for every dot.
-  const bands=Array.from({length:7},()=>[]);
-  for(const q of points){
-   const z=q.z,x=q.x;
-   const crest=Math.exp(-Math.pow((x-.12*Math.sin(z*5+time*.38))/.41,2));
-   const ripple=Math.sin(x*6.9+z*9-time*.92)*.52+Math.sin(x*10-z*6+time*.65)*.24;
-   const height=(.64*crest+.24*ripple+.15*Math.sin(z*15+time*.75));
-   const perspective=.24+z*.85;
-   let sx=center+x*spread*perspective+(Math.sin(z*6+time*.35)*w*.028);
-   let sy=horizon+z*z*h*.66-height*h*.29*perspective;
-   const dx=sx/w-px,dy=sy/h-py;
-   const influence=force*Math.exp(-(dx*dx*12+dy*dy*8));
-   if(!still){const dt60=Math.min(2,dt*60);q.v+=(influence*31-q.lift)*.041*dt60;q.v*=Math.pow(.87,dt60);q.lift+=q.v*dt60}
-   sy-=q.lift*(mobile?1:1.5);sx+=q.lift*dx*.8;
-   if(sx<-3||sx>w+3||sy<0||sy>h+3)continue;
-   const edge=Math.pow(Math.max(0,1-Math.abs(x)),.28),depth=.15+.85*z;
-   const glint=.5+.5*Math.sin(x*9+z*12-time*.65);
-   const lum=clamp((.15+crest*.44+glint*.22+influence*.30)*edge*depth,0,1);
-   const index=Math.min(6,Math.floor(lum*9));
-   const size=(.56+z*1.18+influence*.85)*(mobile?.92:1);
-   bands[index].push(sx,sy,size);
-  }
-  for(let i=0;i<bands.length;i++){
-   ctx.fillStyle='rgba(224,228,232,'+(.07+i*.125).toFixed(3)+')';
-   const a=bands[i];
-   for(let k=0;k<a.length;k+=3){const size=a[k+2];ctx.fillRect(a[k]-size*.5,a[k+1]-size*.5,size,size)}
-  }
- }
- function tick(now){
-  if(!running)return;
-  const dt=last?Math.min(.034,(now-last)/1000):1/60;last=now;t+=dt;
-  draw(t,dt);
-  frame=requestAnimationFrame(tick);
- }
- function reconcile(){
-  const should=ready&&visible&&!document.hidden&&!reduce.matches&&hero.getClientRects().length>0;
-  if(should&&!running){running=true;last=0;frame=requestAnimationFrame(tick)}
-  if(!should&&running){running=false;cancelAnimationFrame(frame);frame=0}
- }
- function pointer(e){const r=canvas.getBoundingClientRect();if(r.width<2||r.height<2)return;tx=clamp((e.clientX-r.left)/r.width,0,1);ty=clamp((e.clientY-r.top)/r.height,0,1);target=1}
- function leave(){target=0}
- hero.addEventListener('pointermove',pointer,{passive:true});
- hero.addEventListener('pointerdown',pointer,{passive:true});
- hero.addEventListener('pointerleave',leave,{passive:true});
- hero.addEventListener('pointerup',leave,{passive:true});
- hero.addEventListener('pointercancel',leave,{passive:true});
- if(typeof ResizeObserver==='function'){new ResizeObserver(resize).observe(canvas)}else window.addEventListener('resize',resize,{passive:true});
- if(typeof IntersectionObserver==='function'){new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);if(visible)resize();reconcile()},{threshold:.03}).observe(hero)}else visible=true;
- document.addEventListener('visibilitychange',reconcile);
- reduce.addEventListener?.('change',()=>{if(reduce.matches){force=target=0;points.forEach(p=>{p.lift=0;p.v=0});draw(0,1/60,true)}reconcile()});
- resize();
- return {start(){ready=true;reconcile()},refresh(){resize();reconcile()}};
-}
-const immersive58=createImmersive58(main.querySelector('.immersive-home58'),reduced);
 const intro=document.querySelector('.intro');
 if(intro){
  let seen=false;try{seen=sessionStorage.getItem('yuuz-immersive-v58')==='1';sessionStorage.setItem('yuuz-immersive-v58','1')}catch{}
