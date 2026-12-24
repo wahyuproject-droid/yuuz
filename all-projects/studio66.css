@@ -1,0 +1,239 @@
+#winter{--ink:#f6f5f0;--mist:#b1c1d4;--edge:#b5d2ff30;--night:#081324;--brass:#ffdb9c;background:var(--night)!important;color:var(--ink)}
+#winter:not(.dark){--night:#f5f6f8;--ink:#142434;--mist:#435668;--edge:#2a446638;--brass:#9a5320}
+#winter:before,#winter:after,#winter .m62-hero-particles,#winter .motion62-sweep,#winter .abyss-ornament,#winter .satin-avatar-aura,#winter .satin-avatar-sparks,#winter .catalog-card:before,#winter .catalog-card:after{display:none!important}
+#winter .site-header-shell{background:#061122ee!important;border-bottom:1px solid #afc9ff26!important;backdrop-filter:blur(19px)}
+#winter .brand,#winter .noir-intro-word{position:relative;overflow:visible!important}
+#winter .cap{position:absolute;pointer-events:none;z-index:12;top:-8px;left:-13px;width:37px;height:auto;transform:rotate(-23deg);filter:drop-shadow(0 2px 2px #0006)}
+#winter .noir-intro-word .cap{width:32%;left:-13%;top:-39%}
+#winter .nav{border:0!important;background:none!important;box-shadow:none!important}
+#winter .nav-motion-indicator{display:none}
+#winter .nav a{background:none!important;color:#c6d0dc!important;border:0!important;box-shadow:none!important}
+#winter .nav a.active{color:#ffda97!important;background:#ffffff10!important;border-radius:24px!important}
+#winter .header-download,#winter .catalog-actions .primary,#winter .explore a:first-child{background:#aa1935!important;color:white!important;border:1px solid #ff81975e!important;border-radius:40px!important;box-shadow:inset 0 1px 0 #ffffff20,0 6px 22px #610a1a24!important}
+#winter main.wrap{width:min(100%,1600px)!important;max-width:none!important;padding:0!important;margin:auto!important}
+#winter .portal-view:not([hidden]){display:block!important;padding:0!important;margin:0!important}
+#winter .winterview{position:relative;isolation:isolate;overflow:hidden;background:#05142b!important;color:#fff!important;margin:0!important;border:none!important;border-radius:0!important}
+.scenery{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+.scenery .fir,.scenery .sparkles{position:absolute;inset:0;width:100%;height:100%}
+.scenery .sparkles i{position:absolute;width:1.5%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(#fffbd7,#ffb63e70 25%,transparent 70%);animation:glint 3s ease-in-out infinite alternate}
+@keyframes glint{0%,20%{opacity:.06;scale:.55}85%,100%{opacity:.93;scale:1.45}}
+#flurries{position:fixed;inset:0;pointer-events:none;z-index:20}
+#winter #about-me{display:flex;align-items:center;padding:0 8%!important;min-height:0!important;height:clamp(490px,55vw,calc(100svh - 70px))!important}
+#winter #about-me .scenery{width:100%;height:auto;aspect-ratio:1672/941;inset:0 0 auto auto}
+#winter #about-me .hero-copy{align-items:start!important;text-align:left!important;transform:none!important;padding:0!important}
+#winter .season{font:600 10px/1.45 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffdc9d;margin-bottom:18px}
+#winter #about-me h1,#winter :is(#projects,#downloads) h2,#winter .dev-identity-text h2{color:#fff7ed!important;font:400 clamp(68px,8.5vw,148px)/.91 Georgia,serif!important;letter-spacing:-.062em!important;margin:0!important;text-align:left!important}
+#winter #about-me em{color:#ffdda5;font-weight:400}
+#winter #about-me .hero-copy p,#winter .winterview .catalog-sub,#winter .dev-bio{color:#e0e8f4!important;font:400 clamp(14px,1.3vw,19px)/1.55 Arial,sans-serif!important;margin:24px 0!important}
+.explore{display:flex;gap:12px}
+#winter .explore a{display:flex;align-items:center;gap:20px;min-height:46px;padding:0 22px;color:white;border:1px solid #ffffff59;background:#06132791;border-radius:30px;font:600 14px Arial;transition:translate .36s}
+.explore a:hover{translate:0 -4px}
+#winter #developer-profile{display:block!important;margin:0!important;width:100%!important}
+#winter #developer-profile .dev-card{display:flex!important;align-items:end;min-height:clamp(440px,40vw,650px);padding:5% 8%!important;box-shadow:none!important}
+#winter .dev-card .scenery,#winter .sectionhead .scenery{left:auto;width:65%;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+#winter .sectionhead .scenery{width:48%}
+#winter .dev-card .scenery{width:auto;aspect-ratio:1672/941}
+#winter #developer-profile .dev-banner{position:absolute;inset:0 auto 0 0;width:65%;height:100%;max-height:none;z-index:-1;opacity:.67;mask-image:linear-gradient(90deg,#000 25%,transparent 98%);pointer-events:none}
+#winter .dev-banner img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%}
+#winter .dev-banner:after{display:block;content:'';position:absolute;inset:0;background:linear-gradient(0deg,#041126 3%,transparent 95%)}
+#winter .dev-content{padding:0!important;max-width:48%;background:none!important}
+#winter .dev-identity{display:flex;align-items:center;gap:24px}
+#winter .dev-identity-text h2{font-size:clamp(64px,7vw,110px)!important}
+#winter .dev-identity-text .season{margin:0 0 8px}
+#winter .dev-identity-text p{color:#e5e9f0}
+#winter .dev-bio{max-width:430px;margin:24px 0 0!important}
+#winter .avatar-decor{width:clamp(90px,10vw,160px);height:auto;aspect-ratio:1;margin:0;flex:none;position:relative;overflow:visible}
+#winter .dev-avatar{width:100%!important;height:100%!important;border-radius:50%;border:3px solid #ffe1a9;box-shadow:0 0 32px #ffc78238}
+#winter .avatar-decor .cap{width:96%;top:-43%;left:-20%;transform:rotate(-20deg);animation:nod 6s ease-in-out infinite}
+@keyframes nod{50%{transform:rotate(-15deg) translateY(-2px)}}
+#winter .dev-socials{display:flex!important;justify-content:space-between;gap:12px;padding:22px 8%;border-bottom:1px solid var(--edge)}
+#winter .dev-socials a{display:flex!important;flex:1;justify-content:center;gap:14px;background:none!important;box-shadow:none!important;border:0!important;color:var(--ink)!important}
+#winter .dev-socials small{color:var(--mist)}
+#winter .dev-socials a+a{border-left:1px solid var(--edge)!important;border-radius:0!important}
+#winter .portal-view[data-view=dev]>:not(#developer-profile),#winter .yuuz-footer61{width:84%!important;margin:40px auto!important;background:none!important;border:0!important;padding:0!important}
+#winter :is(#projects,#downloads){margin:0!important;padding:0!important}
+#winter :is(#projects,#downloads) .sectionhead{display:flex!important;align-items:center!important;padding:4% 8%!important;min-height:clamp(255px,27vw,440px)}
+#winter :is(#projects,#downloads) h2{font-size:clamp(62px,7vw,108px)!important}
+#winter .winterview .catalog-sub{margin:16px 0 0!important}
+#winter .catalog-count,#winter .catalog-card-meta{display:none!important}
+#winter :is(#grid,#downloadlist){display:block!important;width:84%;margin:12px auto 62px!important}
+#winter .catalog-card{display:grid!important;grid-template-columns:76px 1fr auto;grid-template-rows:auto;align-items:center;gap:28px;padding:30px 0!important;background:none!important;border:none!important;border-bottom:1px solid var(--edge)!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+#winter .catalog-card>*{grid-area:auto!important;margin:0!important;align-self:center}
+#winter .catalog-body h3{font:500 clamp(24px,2.4vw,38px)/1.15 Arial,sans-serif!important;color:var(--ink)!important;letter-spacing:-.045em}
+#winter .catalog-body p{color:var(--mist)!important}
+#winter .catalog-category,#winter .catalog-url{color:var(--brass)!important}
+#winter .catalog-actions{display:flex;gap:8px}
+#winter .catalog-actions .button{border-radius:40px!important}
+#winter .catalog-card .projectlogo{transition:rotate .45s,scale .45s}
+#winter .catalog-card:hover .projectlogo{rotate:-6deg;scale:1.08}
+@media(max-width:900px){
+ #winter #about-me{height:auto!important;min-height:0!important;display:block;padding:0!important}
+ #winter #about-me .scenery{position:relative;width:163%;margin-left:-70%;mask-image:linear-gradient(#000 76%,transparent)}
+ #winter #about-me .hero-copy{margin:-7vw auto 0!important;align-items:center!important;text-align:center!important;padding:0 10px 48px!important}
+ #winter #about-me h1{font-size:clamp(53px,15vw,89px)!important;text-align:center!important}
+ #winter .season{font-size:9px;margin-bottom:13px}
+ #winter #about-me .hero-copy p{margin:18px 0!important}
+ #winter .explore a{gap:9px;padding:0 16px;font-size:13px}
+ #winter #developer-profile .dev-card{padding:0 6% 28px!important;min-height:0;display:block!important}
+ #winter .dev-card .scenery{position:relative;width:178%;margin-left:-67%;mask-image:linear-gradient(#000 63%,transparent)}
+ #winter #developer-profile .dev-banner{width:70%;height:61%;opacity:.82;mask-image:linear-gradient(90deg,#000,transparent 98%);z-index:-1}
+ #winter .dev-content{max-width:none;margin-top:-17vw!important}
+ #winter .dev-identity{gap:16px}
+ #winter .dev-identity-text h2{font-size:54px!important}
+ #winter .dev-bio{margin:16px 0 0!important}
+ #winter .avatar-decor{width:23vw;max-width:140px}
+ #winter .dev-socials{padding:16px 2%;gap:0}
+ #winter .dev-socials a{flex-direction:column;gap:6px;height:auto!important;padding:0!important;text-align:center}
+ #winter .dev-socials a>svg,#winter .dev-socials small{display:none}
+ #winter .dev-socials strong{font-size:12px}
+ #winter .portal-view[data-view=dev]>:not(#developer-profile),#winter .yuuz-footer61,#winter :is(#grid,#downloadlist){width:90%!important}
+ #winter :is(#projects,#downloads) .sectionhead{padding:5%!important;min-height:clamp(220px,46vw,320px)}
+ #winter .sectionhead .scenery{width:auto;aspect-ratio:1672/941;right:-22%;mask-image:linear-gradient(90deg,transparent 35%,black 69%)}
+ #winter .winterview .catalog-sub{max-width:48vw;font-size:13px!important}
+ #winter :is(#projects,#downloads) h2{font-size:clamp(42px,11vw,62px)!important}
+ #winter .catalog-card{grid-template-columns:50px 1fr;gap:16px 12px;padding:23px 0!important}
+ #winter .catalog-card-top{align-self:start}
+ #winter .catalog-actions{grid-column:1/-1!important}
+ #winter .catalog-actions .primary{flex:1}
+}
+@media(prefers-reduced-motion:reduce){#winter .sparkles i,#winter .avatar-decor .cap{animation:none!important}}
+ .gift63{position:absolute;top:calc(50% + 110px);left:calc(50% - 30px);width:60px;height:45px;background:#ab1630;border-radius:3px;animation:pop63 .6s both}
+ .gift63 b{position:absolute;background:#e32f42;width:68px;height:14px;left:-4px;top:-7px;box-shadow:0 4px 7px #44000655;animation:open63 .75s .55s both}
+ .gift63:before,.gift63 b:before{content:'';display:block;margin:auto;width:10px;height:100%;background:#ffda93}
+ .gift63 b:after{content:'∞';font:bold 42px/1 Georgia;position:absolute;left:16px;top:-29px;color:#ffda93}
+ @keyframes pop63{from{transform:translateY(40px) scale(.3);opacity:0}70%{transform:translateY(-6px)}}
+ @keyframes open63{to{transform:translate(65px,-60px) rotate(65deg);opacity:0}}
+#winter .catalog-card{min-height:0!important}
+#winter .catalog-body{min-width:0}
+#winter .catalog-url{overflow-wrap:anywhere}
+#winter .winterview .dev-identity-text h2 span{color:#ffda97}
+#winter .dev-banner:after{display:block!important}
+#winter .sectionhead .scenery{aspect-ratio:1672/941;width:auto}
+#winter #projects .scenery{transform-origin:95% 60%;transform:scale(1.65);mask-image:linear-gradient(90deg,transparent 51%,#000 70%)}
+#winter .explore span{font:16px Arial,sans-serif}
+#winter .dev-card .scenery,#winter .winterview .scenery{pointer-events:none}
+@media(min-width:901px){
+ #winter #about-me{height:min(56.27vw,calc(100svh - 65px))!important;min-height:470px!important}
+ #winter #about-me .scenery{width:auto;inset:0 0 0 auto;min-width:75%;height:100%;mask-image:linear-gradient(90deg,transparent,black 30%)}
+ #winter #about-me h1{font-size:min(8.4vw,14vh)!important}
+}
+@media(max-width:900px){
+ #winter #projects .scenery{transform:scale(1.32);right:-6%;mask-image:linear-gradient(90deg,transparent 48%,#000 78%)}
+ #winter .dev-card .dev-identity-text{filter:drop-shadow(0 2px 4px #061222)}
+ #winter #about-me .hero-copy{margin-top:-2vw!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #winter .portal-view:not([hidden]) .scenery{animation:focus65 1.25s cubic-bezier(.16,.84,.34,1) both}
+ #winter .portal-view:not([hidden]) :is(.dev-content,.sectionhead>div:not(.scenery),.hero-copy){animation:arrive65 .85s cubic-bezier(.16,.84,.34,1) both}
+ @keyframes focus65{from{scale:1.035;opacity:.45}to{scale:1;opacity:1}}
+ @keyframes arrive65{from{translate:0 15px;opacity:0}to{translate:0;opacity:1}}
+}
+#winter :is(#projects,#downloads) .sectionhead{justify-content:flex-start!important;text-align:left!important}
+#winter :is(#projects,#downloads) .sectionhead>div:not(.scenery){margin:0!important;padding:0!important;text-align:left!important}
+@media(max-width:900px){
+ #winter :is(#projects,#downloads) .sectionhead:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#05142b 8%,#05142beb 38%,transparent 69%)}
+ #winter #projects .scenery{right:-18%}
+ #winter :is(#projects,#downloads) .sectionhead .season{letter-spacing:.12em}
+}
+#winter :is(#projects,#downloads) .sectionhead{flex-direction:row!important;align-items:center!important} #winter :is(#projects,#downloads) .sectionhead>div:not(.scenery){width:100%!important;max-width:100%!important}
+#winter{--night:#0a0b0e;--mist:#b5b7be;--edge:#81869142;--brass:#cccfd6}
+#winter .site-header-shell{background:#090a0df5!important}
+#winter .nav{position:relative;isolation:isolate}
+#winter .nav a.active{background:none!important;color:white!important}
+.tracker{position:absolute;left:0;top:4px;bottom:4px;background:#ffffff13;border:1px solid #ffffff19;border-radius:22px;z-index:-1;transition:transform .54s cubic-bezier(.22,1.24,.36,1),width .45s ease}
+#winter .season{color:var(--mist);font-size:11px;letter-spacing:.16em}
+#winter #about-me{display:flex!important;align-items:center;justify-content:space-between;gap:10px;background:#0a0b0e!important;min-height:calc(92svh - 76px)!important;height:auto!important;padding:4% 8%!important}
+#winter #about-me .hero-copy{width:50%;align-items:start!important;margin:0!important;padding:0!important;text-align:left!important}
+#winter #about-me .season{color:#ffcbca}
+#winter #about-me h1{font:700 10vw/1 Arial,sans-serif!important;letter-spacing:-.085em!important;color:#fff!important}
+#winter #about-me em{color:#e84154;font-style:normal}
+#winter #about-me .hero-copy p{max-width:330px;color:#c5c6cc!important;font-size:18px!important}
+#globe{position:relative;background:none;border:none;padding:0;width:min(39vw,59vh,590px);cursor:pointer;transform-origin:50% 85%;color:white;-webkit-tap-highlight-color:transparent}
+.sphere{display:block;aspect-ratio:1;position:relative;isolation:isolate;border-radius:50%;overflow:hidden;box-shadow:0 0 88px #a4bce71a,0 0 2px 1px #b1ccdb}
+.sphere .fir{position:absolute;height:100%!important;width:auto!important;max-width:none;top:0;left:-78%}
+.sphere canvas,.sphere:after{position:absolute;inset:0;width:100%;height:100%}
+.sphere:after{content:'';border-radius:50%;box-shadow:inset 0 0 5px #fff,inset -10px -15px 44px #bad4f07a,inset 20px 3px 35px #d9f2ff42;background:radial-gradient(ellipse 12% 6% at 29% 14%,#ffffff85,transparent),radial-gradient(ellipse at 50% 42%,transparent 60%,#b0d8ff50 70%,#fff9)}
+.bright .sphere{filter:brightness(1.25)}
+.base66{position:relative;display:block;margin:-5% auto 0;width:54%;font:600 11px/3 Arial;color:#15171a;background:linear-gradient(90deg,#444b56,#e6e8ed 21%,#9198a4 64%,#f7f8fa 88%,#494e55);border-radius:14px 14px 5px 5px;box-shadow:0 9px 20px #0009,inset 0 2px 3px white}
+#globe small{display:block;margin-top:22px;font:12px Arial;color:#a6abb5}
+#winter #developer-profile{width:min(92%,1160px)!important;margin:25px auto 0!important}
+#winter #developer-profile .dev-card{background:none!important;display:block!important;padding:0!important;min-height:0!important;color:var(--ink)!important}
+#winter #developer-profile .dev-banner{position:relative!important;inset:auto!important;display:block;z-index:0;width:100%!important;height:clamp(210px,25vw,340px)!important;mask-image:none;overflow:hidden;opacity:1;border-radius:24px!important}
+#winter .dev-banner:after{background:linear-gradient(transparent 60%,#090b1077)!important}
+#winter .dev-banner img{object-position:50% 43%}
+#winter #developer-profile .dev-content{position:relative;z-index:3;margin:-35px 0 0!important;max-width:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 3%!important}
+#winter .dev-identity{align-items:flex-end}
+#winter .dev-avatar{border:5px solid var(--night);box-shadow:0 0 0 1px #bcc6d688}
+#winter .dev-identity-text h2{font:700 clamp(35px,4.2vw,64px)/1.05 Arial!important;letter-spacing:-.06em!important;color:var(--ink)!important}
+#winter .dev-identity-text p{color:var(--mist)!important;margin-top:6px}
+#winter .dev-identity-text h2 span{color:#e83e51!important}
+.profile-links{display:flex;gap:10px}
+.profile-links a{font:600 14px Arial;padding:13px 20px;color:var(--ink);border:1px solid var(--edge);border-radius:25px;transition:translate .3s}
+.profile-links a:first-child{background:#b41e38;color:white}
+.profile-links a:hover{translate:0 -3px}
+#winter .dev-socials{margin:30px 0 0;border-top:1px solid var(--edge);padding:15px 0}
+#winter .portal-view[data-view=dev]>:not(#developer-profile){width:min(92%,1160px)!important}
+#winter :is(#downloads,#projects) .sectionhead{padding:45px 8% 26px!important;justify-content:space-between!important;min-height:0!important;gap:20px}
+#winter :is(#downloads,#projects) .sectionhead>div{width:auto!important}
+#winter :is(#downloads,#projects) .sectionhead:after{display:none!important}
+#winter :is(#downloads,#projects) h2{font:600 clamp(38px,5vw,74px)/1 Arial!important;letter-spacing:-.065em!important;color:var(--ink)!important}
+#winter input[type=search]{padding:0 18px;height:45px;border:1px solid var(--edge);border-radius:23px;background:#89899010;color:var(--ink);font:16px Arial;align-self:end}
+#winter .catalog-card[hidden]{display:none!important}
+.miss{margin:4% 8%;color:var(--ink)}
+#winter .catalog-url{display:none!important}
+#winter .catalog-body p{margin-top:4px}
+#winter .catalog-card{padding:20px 0!important}
+#winter .catalog-card .catalog-category{font-size:10px;letter-spacing:.14em}
+#winter .portal-view.route-arriving{animation:none!important}
+@media(prefers-reduced-motion:no-preference){
+ #winter .portal-view:not([hidden]) :is(.dev-banner,.dev-content,.dev-socials,.hero-copy,#globe,.catalog-card,.sectionhead){animation:slide66 .65s cubic-bezier(.2,.83,.22,1) both!important;animation-delay:calc(var(--card-order,0)*50ms)!important}
+ #winter .portal-view:not([hidden]) :is(.dev-content,#globe){animation-delay:.07s!important}
+ #winter .portal-view:not([hidden]) .dev-socials{animation-delay:.13s!important}
+ @keyframes slide66{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:900px){
+ #winter #about-me{flex-direction:column!important;padding:30px 4% 36px!important;justify-content:center;gap:25px}
+ #winter #about-me .hero-copy{width:100%;text-align:center!important;align-items:center!important}
+ #winter #about-me h1{font-size:clamp(64px,18vw,96px)!important}
+ #winter #about-me .hero-copy p{font-size:15px!important;margin:10px auto 20px!important;max-width:290px}
+ #winter #about-me .season{margin-bottom:6px}
+ #globe{width:min(72vw,35svh,350px)}
+ .base66{line-height:2.2}
+ #globe small{margin-top:14px}
+ #winter #developer-profile{margin-top:12px!important}
+ #winter #developer-profile .dev-banner{height:clamp(168px,50vw,300px)!important;border-radius:16px!important}
+ #winter #developer-profile .dev-content{margin-top:-16px!important;display:block;padding:0 2%!important}
+ #winter .dev-identity-text p{font-size:12px!important}
+ #winter .dev-identity{gap:12px}
+ #winter .avatar-decor{width:clamp(77px,24vw,115px)}
+ .profile-links{margin-top:20px}
+ .profile-links a{flex:1;text-align:center;font-size:13px;padding:12px 4px}
+ #winter .dev-socials{margin-top:18px}
+ #winter :is(#projects,#downloads) .sectionhead{flex-direction:column!important;align-items:start!important;padding:24px 5% 0!important;gap:16px}
+ #winter input[type=search]{width:100%;height:42px}
+ #winter .catalog-card{gap:11px 14px;padding:15px 0!important}
+ #winter .catalog-actions .button{min-height:40px}
+ #winter .catalog-body p{font-size:13px}
+}
+@media(max-width:650px){
+ #winter .site-header-shell .top{display:flex!important;flex-wrap:nowrap!important;gap:5px!important;justify-content:space-between;min-height:60px!important;padding:7px 0!important}
+ #winter .header-download,#winter .topright{display:none!important}
+ #winter .brand{scale:.86;transform-origin:left;width:72px!important;min-width:62px!important}
+ #winter .nav{display:flex!important;flex:1;gap:0!important;max-width:350px;margin:0!important}
+ #winter .nav a{font-size:12px!important;padding:0 3px!important;flex:auto;min-width:0!important;min-height:44px}
+ #winter .nav a svg{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.tracker{transition:none}}
+@media(max-width:650px){
+ #winter .site-header-shell .topright{display:flex!important;position:static!important;flex:0 0 32px!important;width:32px!important;min-width:0!important}
+ #winter .site-header-shell #theme{width:32px!important;height:38px!important;min-width:0!important}
+ #winter .brand{width:64px!important}
+ #winter .nav a{font-size:clamp(10px,3.15vw,13px)!important}
+}
+#winter .catalog-actions .button svg,#winter .explore a svg{width:16px!important;height:16px!important}
+#winter .catalog-actions .button:hover{translate:0 -2px}
+#winter .sectionhead{border-bottom:none!important}
+#winter .avatar-decor:after{content:'';position:absolute;inset:-3px;pointer-events:none;border-radius:50%;border:2px solid transparent;border-top-color:#ffe0a2;border-right-color:#ca3c4a;animation:ring66 10s linear infinite}
+@keyframes ring66{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){#winter .avatar-decor:after{animation:none}}
+@media(max-width:380px){#winter .brand{scale:.73}}
